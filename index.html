@@ -32,7 +32,6 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 .settingItem{display:flex;gap:14px;padding:14px 15px;align-items:flex-start;cursor:pointer;border-bottom:1px solid #1a262c}
 .settingItem b{font-size:15px}.settingItem small{color:#aebac1;font-size:12px}
 .profileTop{text-align:center;padding:20px}
-.profileTop img{width:90px;height:90px;border-radius:50%;background:#333}
 .chatHead{background:#202c33;padding:12px;display:flex;gap:10px;align-items:center;position:fixed;top:0;width:100%;max-width:480px;z-index:40}
 .msgs{padding:70px 12px 90px;display:flex;flex-direction:column;gap:8px;min-height:100vh}
 .msg{background:#005c4b;padding:9px 12px;border-radius:10px;max-width:85%;align-self:flex-end}
@@ -68,15 +67,14 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <div id="otpBox" style="display:none"><input id="otpInput" placeholder="OTP - Number ke Aakhri 4 Hindse"><button onclick="verifyNumberOTP()">OTP Verify - Login</button><p class="note" id="otpHint"></p></div>
 <p class="note">OTP = Tumhare Number ke Aakhri 4 Hindse. Misal: 03221027802 ka OTP 7802 hai.</p>
 </div>
-<p class="note" id="loginMsg">Gmail ya Number dono se Login ho sakta hai. Number Hidden rahega.</p>
+<p class="note" id="loginMsg">Gmail ya Number dono se Login ho sakta hai. Number Hidden rahega. Ek baar Login karoge to dobara Login nahi mangega.</p>
 </div>
 </div>
 
-<!-- MAIN APP - EXACT WHATSAPP JESA -->
+<!-- MAIN APP -->
 <div id="mainApp" style="display:none">
-<div class="top"><b id="topTitle">WhatsApp</b><div><span style="font-size:20px">📷</span> <span style="font-size:20px;margin-left:12px" onclick="toggleMenu()">⋮</span></div></div>
+<div class="top"><b id="topTitle">Malik Whatsapp</b><div><span style="font-size:20px">📷</span> <span style="font-size:20px;margin-left:12px" onclick="toggleMenu()">⋮</span></div></div>
 
-<!-- CHATS PAGE -->
 <div id="page-chats" class="page active">
 <div class="search" onclick="focusSearch()">🔍 Ask Meta AI or Search</div>
 <input id="searchBox" placeholder="Username Search Karo..." oninput="searchUser()" style="margin:5px 15px;width:calc(100% - 30px);display:none">
@@ -88,7 +86,6 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <p class="enc">🔒 Your personal messages are end-to-end encrypted</p>
 </div>
 
-<!-- UPDATES PAGE -->
 <div id="page-updates" class="page">
 <div class="top"><b>Updates</b><span>🔍 ⋮</span></div>
 <h3 style="padding:10px 15px">Status</h3>
@@ -104,7 +101,6 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 </div>
 </div>
 
-<!-- COMMUNITIES PAGE -->
 <div id="page-communities" class="page">
 <div class="top"><b>Communities</b><span>🔍 ⋮</span></div>
 <div style="text-align:center;padding:20px">
@@ -117,7 +113,6 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <div id="communityList"></div>
 </div>
 
-<!-- CALLS PAGE -->
 <div id="page-calls" class="page">
 <div class="top"><b>Calls</b><span>🔍 ⋮</span></div>
 <div style="text-align:center;padding:30px">
@@ -130,13 +125,12 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <button onclick="makeVideoCall()" style="background:#00a884">🎥 Video Call</button>
 </div>
 
-<!-- SETTINGS PAGE - EXACT JESA VIDEO ME THA -->
 <div id="page-settings" class="page">
 <div class="top"><b>malik</b><span>🔍 📷 ✏️</span></div>
 <div class="profileTop">
 <div style="font-size:80px">😎</div>
 <h2 id="settingName">malik ⌄</h2>
-<p class="note" id="settingSub">Today in emoji...</p>
+<p class="note">Today in emoji...</p>
 </div>
 <div class="settingItem" onclick="alert('Subscriptions - Premium benefits jald aayenge')"><span>💎</span><div><b>Subscriptions</b><br><small>Explore premium benefits</small></div></div>
 <div class="settingItem" onclick="alert('Linked devices - Apni Malik Whatsapp ko doosre device me kholo')"><span>💻</span><div><b>Linked devices</b><br><small>Use WhatsApp on other devices</small></div></div>
@@ -161,7 +155,6 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <button onclick="logout()" style="background:red">Logout</button>
 </div>
 
-<!-- MENU - 3 DOT WALA -->
 <div class="menu" id="topMenu">
 <div onclick="createGroup()">New group</div>
 <div onclick="createCommunity()">New community</div>
@@ -177,7 +170,6 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <div class="aiFab" onclick="openAIChat()">✨</div>
 <div class="fab" onclick="createGroup()">+</div>
 
-<!-- BOTTOM NAV - EXACT WHATSAPP JESA -->
 <div class="bottomNav">
 <div class="active" id="nav-chats" onclick="switchBottom('chats',this)">💬<br>Chats</div>
 <div id="nav-updates" onclick="switchBottom('updates',this)">🔄<br>Updates</div>
@@ -186,7 +178,6 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 </div>
 </div>
 
-<!-- CHAT OPEN -->
 <div id="chatPage" style="display:none">
 <div class="chatHead"><span onclick="closeChat()" style="cursor:pointer;font-size:20px">⬅</span><div class="avatar" id="chatAvatar">M</div><div><b id="chatName"></b><br><small style="color:#25d366" id="chatStatus">Online</small></div><div style="margin-left:auto">📞 🎥 ⋮</div></div>
 <div class="msgs" id="msgs"></div>
@@ -235,6 +226,7 @@ window.verifyNumberOTP=async function(){
 }
 function afterLogin(u,g,num){
   me=u; myGmail=g; myNumber=num;
+  localStorage.setItem("malik_user", JSON.stringify({username:u, gmail:g, number:num}));
   document.getElementById("loginPage").style.display="none"; document.getElementById("mainApp").style.display="block";
   document.getElementById("topTitle").innerText="Malik Whatsapp";
   document.getElementById("settingName").innerText=me+" ⌄";
@@ -255,7 +247,7 @@ window.switchBottom=function(tab,el){
   document.getElementById("topTitle").innerText=titles[tab];
 }
 window.openSettings=function(){ document.getElementById("topMenu").style.display="none"; document.querySelectorAll("#mainApp .page").forEach(p=>p.classList.remove("active")); document.getElementById("page-settings").classList.add("active"); document.querySelectorAll(".bottomNav div").forEach(d=>d.classList.remove("active")); }
-window.showPrivacy=function(){ alert("Privacy Setting:\n- Blocked accounts\n- Disappearing messages\n- Number Hidden - Sirf Username nazar aayega\n- Last seen: Sirf Username wale dekh sakte hain"); document.getElementById("topMenu").style.display="none"; }
+window.showPrivacy=function(){ alert("Privacy Setting:\n- Blocked accounts\n- Disappearing messages\n- Number Hidden - Sirf Username nazar aayega"); document.getElementById("topMenu").style.display="none"; }
 window.focusSearch=function(){ document.getElementById("searchBox").style.display="block"; document.getElementById("searchBox").focus(); }
 window.searchUser=function(){
   let q=document.getElementById("searchBox").value.toLowerCase().trim(); if(!q){document.getElementById("searchResult").innerHTML="";return;}
@@ -299,7 +291,19 @@ window.sendLocation=function(){ if(!navigator.geolocation){alert("Location ON ka
 window.toggleVoice=async function(){
   if(!isRecording){ try{ let stream=await navigator.mediaDevices.getUserMedia({audio:true}); mediaRecorder=new MediaRecorder(stream); audioChunks=[]; mediaRecorder.ondataavailable=e=>audioChunks.push(e.data); mediaRecorder.onstop=async ()=>{ let blob=new Blob(audioChunks,{type:"audio/webm"}); let reader=new FileReader(); reader.onload=async function(e){ if(!isAIChat) await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:e.target.result,type:"voice",createdAt:serverTimestamp()}); }; reader.readAsDataURL(blob); }; mediaRecorder.start(); isRecording=true; document.getElementById("recordingBar").style.display="block"; document.getElementById("micBtn").innerText="⏹️"; }catch(e){alert("Mic ki permission do");} } else { mediaRecorder.stop(); isRecording=false; document.getElementById("recordingBar").style.display="none"; document.getElementById("micBtn").innerText="🎤"; }
 }
-window.logout=function(){location.reload();}
+window.logout=function(){ localStorage.removeItem("malik_user"); location.reload(); }
+
+// LOGIN SAVE - APP KHULTE HI CHECK KARO
+let savedUser = JSON.parse(localStorage.getItem("malik_user") || "null");
+if(savedUser){
+  me = savedUser.username; myGmail = savedUser.gmail; myNumber = savedUser.number;
+  document.getElementById("loginPage").style.display="none";
+  document.getElementById("mainApp").style.display="block";
+  document.getElementById("topTitle").innerText="Malik Whatsapp";
+  document.getElementById("settingName").innerText=me+" ⌄";
+  document.getElementById("myProfileDetail").innerHTML="Username: <b>@"+me+"</b><br>Gmail: <b>"+myGmail+"</b><br>Number: <b>"+(myNumber?"**"+myNumber.slice(-2)+" Hidden":"Hidden")+"</b>";
+  loadAllUsers(); renderStatus(); renderCalls();
+}
 </script>
 </body>
 </html>
