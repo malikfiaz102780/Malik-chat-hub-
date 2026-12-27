@@ -44,11 +44,12 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 .loginTabs{display:flex;gap:8px}.loginTabs div{flex:1;text-align:center;padding:10px;background:#202c33;border-radius:10px;cursor:pointer}.loginTabs .active{background:#25d366;color:#000;font-weight:bold}
 .note{font-size:12px;color:#aebac1;margin-top:8px;line-height:18px}
 .enc{text-align:center;font-size:11px;color:#25d366;padding:12px}
+.songCard{background:#111b21;border-radius:12px;padding:10px;margin-top:6px;color:#fff}
+.songCard img{width:100%;border-radius:10px}
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
 <div id="loginPage">
 <div class="top"><b>Malik Whatsapp</b></div>
 <div class="card">
@@ -67,11 +68,10 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <div id="otpBox" style="display:none"><input id="otpInput" placeholder="OTP - Number ke Aakhri 4 Hindse"><button onclick="verifyNumberOTP()">OTP Verify - Login</button><p class="note" id="otpHint"></p></div>
 <p class="note">OTP = Tumhare Number ke Aakhri 4 Hindse. Misal: 03221027802 ka OTP 7802 hai.</p>
 </div>
-<p class="note" id="loginMsg">Gmail ya Number dono se Login ho sakta hai. Number Hidden rahega. Ek baar Login karoge to dobara Login nahi mangega.</p>
+<p class="note">Ek baar Login karoge to dobara Login nahi mangega.</p>
 </div>
 </div>
 
-<!-- MAIN APP -->
 <div id="mainApp" style="display:none">
 <div class="top"><b id="topTitle">Malik Whatsapp</b><div><span style="font-size:20px">📷</span> <span style="font-size:20px;margin-left:12px" onclick="toggleMenu()">⋮</span></div></div>
 
@@ -80,9 +80,10 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <input id="searchBox" placeholder="Username Search Karo..." oninput="searchUser()" style="margin:5px 15px;width:calc(100% - 30px);display:none">
 <div id="searchResult"></div>
 <div class="filterRow"><span class="active">All</span><span>Unread</span><span>Favorites</span><span>Groups</span><span>+</span></div>
-<div class="chatItem" onclick="openAIChat()"><div class="avatar avatarAI">✨</div><div><b>Meta AI ✨</b><br><small style="color:#aebac1">Malik AI - Kuch bhi pucho</small></div><div class="time">6:42 PM</div></div>
-<div class="chatItem" onclick="openChat('Personal notes')"><div class="avatar avatar2">📝</div><div><b>Personal notes</b><br><small style="color:#aebac1">Draft: 🎤 Voice message (0:01)</small></div><div class="time">6:33 PM</div></div>
+<div class="chatItem" onclick="openAIChat()"><div class="avatar avatarAI">✨</div><div><b>Malik AI ✨</b><br><small style="color:#aebac1">Gemini AI - Kuch bhi pucho</small></div><div class="time">6:42 PM</div></div>
+<div class="chatItem" onclick="openChat('Personal notes')"><div class="avatar avatar2">📝</div><div><b>Personal notes</b><br><small style="color:#aebac1">Apne aap ko message karo</small></div><div class="time">6:33 PM</div></div>
 <div id="chatList"></div>
+<div class="card"><b>🎵 Song Commands</b><br><small style="color:#aebac1">Chat me likho:<br>.play Atif Aslam<br>.song Arijit Singh<br>.video Kala Chashma</small></div>
 <p class="enc">🔒 Your personal messages are end-to-end encrypted</p>
 </div>
 
@@ -92,34 +93,21 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <div class="chatItem" onclick="addStatus()"><div class="avatar">+</div><div><b>Add status</b><br><small style="color:#aebac1">Your day in one photo</small></div></div>
 <h3 style="padding:10px 15px">Channels</h3>
 <div id="statusList"></div>
-<div class="chatItem"><div class="avatar">📺</div><div><b>KAMRAN MD SUPPORT</b><br><small style="color:#aebac1">* ALL COMMAND MOVIE FIX *</small></div><div class="time">12/25/20</div></div>
 <div class="card"><b>Find channels to follow</b><br><br>
-<div style="display:flex;justify-content:space-between;padding:8px 0"><span>😢 Sad Video - 32K followers</span><button style="width:auto;padding:6px 14px">Follow</button></div>
-<div style="display:flex;justify-content:space-between;padding:8px 0"><span>Gemini AI Prompt - 16K</span><button style="width:auto;padding:6px 14px">Follow</button></div>
-<div style="display:flex;justify-content:space-between;padding:8px 0"><span>CiD - 53K followers</span><button style="width:auto;padding:6px 14px">Follow</button></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0"><span>😢 Sad Video - 32K</span><button style="width:auto;padding:6px 14px">Follow</button></div>
 <div style="display:flex;justify-content:space-between;padding:8px 0"><span>WhatsApp ✅ - 225M</span><button style="width:auto;padding:6px 14px">Follow</button></div>
 </div>
 </div>
 
 <div id="page-communities" class="page">
 <div class="top"><b>Communities</b><span>🔍 ⋮</span></div>
-<div style="text-align:center;padding:20px">
-<div style="font-size:60px">👥 ✏️ 🍎</div>
-<h3>Stay connected with a community</h3>
-<p class="note">Communities bring members together in topic-based groups, and make it easy to get admin announcements.</p>
-<button style="background:#25d366">Start your community</button>
-<p class="note">Tap + on the Chats tab to create a new community.</p>
-</div>
+<div style="text-align:center;padding:20px"><div style="font-size:60px">👥</div><h3>Stay connected with a community</h3><p class="note">Communities bring members together in topic-based groups.</p><button>Start your community</button></div>
 <div id="communityList"></div>
 </div>
 
 <div id="page-calls" class="page">
 <div class="top"><b>Calls</b><span>🔍 ⋮</span></div>
-<div style="text-align:center;padding:30px">
-<div style="font-size:70px">📞 🔒 💚</div>
-<h3>Make private calls</h3>
-<p class="note">Stay connected with secure video and audio calls to any device.</p>
-</div>
+<div style="text-align:center;padding:30px"><div style="font-size:70px">📞</div><h3>Make private calls</h3><p class="note">Stay connected with secure video and audio calls.</p></div>
 <div id="callList"></div>
 <button onclick="makeCall()">📞 New Call</button>
 <button onclick="makeVideoCall()" style="background:#00a884">🎥 Video Call</button>
@@ -127,14 +115,10 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 
 <div id="page-settings" class="page">
 <div class="top"><b>malik</b><span>🔍 📷 ✏️</span></div>
-<div class="profileTop">
-<div style="font-size:80px">😎</div>
-<h2 id="settingName">malik ⌄</h2>
-<p class="note">Today in emoji...</p>
-</div>
-<div class="settingItem" onclick="alert('Subscriptions - Premium benefits jald aayenge')"><span>💎</span><div><b>Subscriptions</b><br><small>Explore premium benefits</small></div></div>
-<div class="settingItem" onclick="alert('Linked devices - Apni Malik Whatsapp ko doosre device me kholo')"><span>💻</span><div><b>Linked devices</b><br><small>Use WhatsApp on other devices</small></div></div>
-<div class="settingItem" onclick="alert('Account - Security notifications, change number')"><span>🔑</span><div><b>Account</b><br><small>Security notifications, change number</small></div></div>
+<div class="profileTop"><div style="font-size:80px">😎</div><h2 id="settingName">malik ⌄</h2><p class="note">Today in emoji...</p></div>
+<div class="settingItem"><span>💎</span><div><b>Subscriptions</b><br><small>Explore premium benefits</small></div></div>
+<div class="settingItem"><span>💻</span><div><b>Linked devices</b><br><small>Use WhatsApp on other devices</small></div></div>
+<div class="settingItem"><span>🔑</span><div><b>Account</b><br><small>Security notifications, change number</small></div></div>
 <div class="settingItem" onclick="showPrivacy()"><span>🔒</span><div><b>Privacy</b><br><small>Blocked accounts, disappearing messages</small></div></div>
 <div class="settingItem" onclick="sendLocation()"><span>📍</span><div><b>Live location</b><br><small>Share or request locations</small></div></div>
 <div class="settingItem"><span>📋</span><div><b>Lists</b><br><small>Manage people and groups</small></div></div>
@@ -150,7 +134,7 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <div class="settingItem"><span>❓</span><div><b>Help and feedback</b><br><small>Help Center, contact us, privacy policy</small></div></div>
 <div class="settingItem" onclick="inviteFriend()"><span>👥</span><div><b>Invite a friend</b><br><small>Share Malik Whatsapp link</small></div></div>
 <div class="settingItem"><span>🔄</span><div><b>App updates</b><br><small>Malik Whatsapp v1.0</small></div></div>
-<div class="settingItem"><span>Ⓜ️</span><div><b>Meta Account</b><br><small>Manage your experiences across Instagram and Facebook</small></div></div>
+<div class="settingItem"><span>Ⓜ️</span><div><b>Meta Account</b><br><small>Manage your experiences</small></div></div>
 <div class="card" id="myProfileDetail"></div>
 <button onclick="logout()" style="background:red">Logout</button>
 </div>
@@ -158,12 +142,12 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <div class="menu" id="topMenu">
 <div onclick="createGroup()">New group</div>
 <div onclick="createCommunity()">New community</div>
-<div onclick="alert('Broadcast lists - Ek message sab ko bhejo')">Broadcast lists</div>
-<div onclick="alert('Linked devices - Doosre device me kholo')">Linked devices</div>
-<div onclick="alert('Starred - Star wale messages')">Starred</div>
-<div onclick="alert('Read all - Sab read kar diye')">Read all</div>
+<div onclick="alert('Broadcast lists')">Broadcast lists</div>
+<div onclick="alert('Linked devices')">Linked devices</div>
+<div onclick="alert('Starred')">Starred</div>
+<div onclick="alert('Read all')">Read all</div>
 <div onclick="showPrivacy()">Status privacy</div>
-<div onclick="alert('Events - Events dekho')">Events</div>
+<div onclick="alert('Events')">Events</div>
 <div onclick="openSettings()">Settings ●</div>
 </div>
 
@@ -171,10 +155,10 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <div class="fab" onclick="createGroup()">+</div>
 
 <div class="bottomNav">
-<div class="active" id="nav-chats" onclick="switchBottom('chats',this)">💬<br>Chats</div>
-<div id="nav-updates" onclick="switchBottom('updates',this)">🔄<br>Updates</div>
-<div id="nav-communities" onclick="switchBottom('communities',this)">👥<br>Communities</div>
-<div id="nav-calls" onclick="switchBottom('calls',this)">📞<br>Calls</div>
+<div class="active" onclick="switchBottom('chats',this)">💬<br>Chats</div>
+<div onclick="switchBottom('updates',this)">🔄<br>Updates</div>
+<div onclick="switchBottom('communities',this)">👥<br>Communities</div>
+<div onclick="switchBottom('calls',this)">📞<br>Calls</div>
 </div>
 </div>
 
@@ -185,21 +169,81 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <label class="iconBtn" style="display:flex;align-items:center;justify-content:center">📎<input type="file" id="fileInput" accept="image/*,video/*" style="display:none" onchange="sendFile()"></label>
 <button class="iconBtn" onclick="toggleVoice()" id="micBtn">🎤</button>
 <button class="iconBtn" onclick="sendLocation()">📍</button>
-<input id="msgInput" placeholder="Message">
+<input id="msgInput" placeholder="Message - .play Song Name">
 <button class="iconBtn" style="background:#25d366" onclick="sendMsg()">➤</button>
 </div>
-<div id="recordingBar" style="display:none;text-align:center;padding:8px;background:red;position:fixed;bottom:65px;width:100%;max-width:480px;z-index:50">🔴 Voice Record ho rahi hai...</div>
+<div id="recordingBar" style="display:none;text-align:center;padding:8px;background:red;position:fixed;bottom:65px;width:100%;max-width:480px;z-index:50">🔴 Voice Record ho rahi hai... Dobara Mic dabao to bhej do</div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, addDoc, query, where, getDocs, onSnapshot, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ===== 👇 YAHAN APNI NAYI GEMINI KEY LAGAO - SIRF IS JAGAH 👇 =====
+const GEMINI_KEY = "APNI_NAYI_KEY_YAHAN_LAGAO";
+// ===== 👆 UPAR WALI LINE ME HI KEY LAGANI HAI, AUR KAHIN NAHI 👆 =====
+
 const firebaseConfig = { apiKey: "AIzaSyDVSNPWSG_dPSCKG-fDNYI-Jfzlsu7bCzw", authDomain: "malik-fiaz1027.firebaseapp.com", projectId: "malik-fiaz1027", storageBucket: "malik-fiaz1027.firebasestorage.app", messagingSenderId: "225050488876", appId: "1:225050488876:web:59cca6d559509b4b986189", measurementId: "G-RWCQLP95Z5" };
 const app = initializeApp(firebaseConfig); const auth = getAuth(app); const db = getFirestore(app);
 let me="", myGmail="", myNumber="", currentChat="", currentChatId="", isAIChat=false, tempNumber="", tempOTP="";
 let allUsers=[]; let mediaRecorder=null, audioChunks=[], isRecording=false;
 let myStatusList=[{name:"ap_ka_diwana07", text:"🔥 Peshawar me hun", views:12}];
+
+async function getGeminiReply(q){
+  if(!GEMINI_KEY || GEMINI_KEY==="APNI_NAYI_KEY_YAHAN_LAGAO"){ return "Bhai pehle Gemini Key lagao, phir me asli AI ki tarah jawab dunga ✨"; }
+  try{
+    let res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + GEMINI_KEY, { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({contents:[{parts:[{text: q}]}]}) });
+    let data = await res.json();
+    if(data.candidates && data.candidates[0]) return data.candidates[0].content.parts[0].text;
+    return "AI se jawab nahi aaya, dobara pucho.";
+  }catch(e){ return "AI me masla aa gaya, dobara pucho."; }
+}
+
+// ===== 🎵 SONG / VIDEO SYSTEM - .play .song .video =====
+async function handleSongCommand(fullText){
+  let lower = fullText.toLowerCase();
+  let songName = "";
+  let isVideo = false;
+  if(lower.startsWith(".play ")){ songName = fullText.slice(6).trim(); }
+  else if(lower.startsWith(".song ")){ songName = fullText.slice(6).trim(); }
+  else if(lower.startsWith(".video ")){ songName = fullText.slice(7).trim(); isVideo = true; }
+  else return false;
+  if(!songName){ alert("Song ka naam bhi likho - jaise .play Atif Aslam"); return true; }
+  document.getElementById("msgs").innerHTML += `<div class="msg">🎵 ${fullText}<br><small>Song dhoond raha hun...</small></div>`;
+  document.getElementById("msgInput").value = "";
+  if(isVideo){
+    let ytLink = "https://www.youtube.com/results?search_query=" + encodeURIComponent(songName);
+    let html = `🎬 <b>Video: ${songName}</b><br><a href="${ytLink}" target="_blank" style="color:#25d366">▶️ YouTube par Video Dekho</a><br><small>Click karo, YouTube khul jayega</small>`;
+    if(isAIChat){
+      document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html}</div>`;
+    } else {
+      await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html,type:"song",createdAt:serverTimestamp()});
+    }
+    return true;
+  }
+  try{
+    let res = await fetch("https://itunes.apple.com/search?term=" + encodeURIComponent(songName) + "&media=music&limit=1");
+    let data = await res.json();
+    if(!data.results || data.results.length===0){
+      let ytLink = "https://www.youtube.com/results?search_query=" + encodeURIComponent(songName);
+      let html2 = `🎵 <b>${songName}</b> nahi mila, YouTube par suno:<br><a href="${ytLink}" target="_blank" style="color:#25d366">▶️ YouTube par Suno</a>`;
+      if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html2}</div>`; }
+      else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html2,type:"song",createdAt:serverTimestamp()}); }
+      return true;
+    }
+    let s = data.results[0];
+    let html = `<div class="songCard"><img src="${s.artworkUrl100.replace("100x100","600x600")}"><b>🎵 ${s.trackName}</b><br><small>${s.artistName} - ${s.collectionName||""}</small><br><audio controls style="width:100%;margin-top:8px" src="${s.previewUrl}"></audio><br><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.trackName+" "+s.artistName)}" target="_blank" style="color:#25d366">▶️ Poora Song YouTube par Suno</a></div>`;
+    if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html}</div>`; }
+    else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html,type:"song",createdAt:serverTimestamp()}); }
+  }catch(e){
+    let ytLink = "https://www.youtube.com/results?search_query=" + encodeURIComponent(songName);
+    let html3 = `🎵 <b>${songName}</b><br><a href="${ytLink}" target="_blank" style="color:#25d366">▶️ YouTube par Suno</a>`;
+    if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html3}</div>`; }
+    else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html3,type:"song",createdAt:serverTimestamp()}); }
+  }
+  return true;
+}
 
 window.switchLogin=function(type){
   document.getElementById("tabGmail").classList.remove("active"); document.getElementById("tabNumber").classList.remove("active");
@@ -216,7 +260,7 @@ window.sendNumberOTP=function(){
   if(num.length<10){alert("Poora Number likho");return;} if(!u){alert("Username likho");return;}
   tempNumber=num; tempOTP=num.slice(-4);
   document.getElementById("otpBox").style.display="block"; document.getElementById("otpHint").innerText="Tumhara OTP tumhare Number ke aakhri 4 hindse hain: "+tempOTP;
-  alert("Tumhara OTP: "+tempOTP+" - Ye tumhare Number ke aakhri 4 hindse hain");
+  alert("Tumhara OTP: "+tempOTP);
 }
 window.verifyNumberOTP=async function(){
   let otp=document.getElementById("otpInput").value.trim(); let u=document.getElementById("userInput2").value.trim().replaceAll(" ","_");
@@ -234,7 +278,7 @@ function afterLogin(u,g,num){
   loadAllUsers(); renderStatus(); renderCalls();
 }
 async function loadAllUsers(){ const q=query(collection(db,"users")); const snap=await getDocs(q); let seen=new Set(); allUsers=[]; snap.forEach(d=>{let data=d.data(); if(!seen.has(data.username)){seen.add(data.username); allUsers.push(data);}}); renderChats(); }
-function renderChats(){ let h=""; allUsers.forEach(u=>{ if(u.username===me) return; h+=`<div class="chatItem" onclick="openChat('${u.username}')"><div class="avatar">${u.username[0].toUpperCase()}</div><div><b>@${u.username}</b><br><small style="color:#aebac1">Chat karo - Photo, Voice, Video, Location</small></div><div class="time">6:42 PM</div></div>`; }); document.getElementById("chatList").innerHTML=h; }
+function renderChats(){ let h=""; allUsers.forEach(u=>{ if(u.username===me) return; h+=`<div class="chatItem" onclick="openChat('${u.username}')"><div class="avatar">${u.username[0].toUpperCase()}</div><div><b>@${u.username}</b><br><small style="color:#aebac1">Chat karo - Photo, Voice, Video, Song, Location</small></div><div class="time">6:42 PM</div></div>`; }); document.getElementById("chatList").innerHTML=h; }
 function renderStatus(){ let h=""; myStatusList.forEach((s,i)=>{ h+=`<div class="chatItem" onclick="viewStatus(${i})"><div class="avatar">🟢</div><div><b>@${s.name}</b><br><small style="color:#aebac1">${s.text}</small><br><small style="color:#25d366">👁️ ${s.views} ne dekha</small></div></div>`; }); document.getElementById("statusList").innerHTML=h; }
 function renderCalls(){ document.getElementById("callList").innerHTML=`<div class="chatItem"><div class="avatar">📞</div><div><b>@ap_ka_diwana07</b><br><small style="color:#aebac1">Voice Call - 2 min</small></div></div>`; }
 window.toggleMenu=function(){ let m=document.getElementById("topMenu"); m.style.display=m.style.display==="block"?"none":"block"; }
@@ -247,7 +291,7 @@ window.switchBottom=function(tab,el){
   document.getElementById("topTitle").innerText=titles[tab];
 }
 window.openSettings=function(){ document.getElementById("topMenu").style.display="none"; document.querySelectorAll("#mainApp .page").forEach(p=>p.classList.remove("active")); document.getElementById("page-settings").classList.add("active"); document.querySelectorAll(".bottomNav div").forEach(d=>d.classList.remove("active")); }
-window.showPrivacy=function(){ alert("Privacy Setting:\n- Blocked accounts\n- Disappearing messages\n- Number Hidden - Sirf Username nazar aayega"); document.getElementById("topMenu").style.display="none"; }
+window.showPrivacy=function(){ alert("Privacy:\n- Number Hidden\n- Sirf Username nazar aayega"); document.getElementById("topMenu").style.display="none"; }
 window.focusSearch=function(){ document.getElementById("searchBox").style.display="block"; document.getElementById("searchBox").focus(); }
 window.searchUser=function(){
   let q=document.getElementById("searchBox").value.toLowerCase().trim(); if(!q){document.getElementById("searchResult").innerHTML="";return;}
@@ -262,38 +306,97 @@ window.addStatus=function(){ let s=prompt("Apna Status likho"); if(s){ myStatusL
 window.viewStatus=function(i){ let s=myStatusList[i]; s.views++; alert(s.name+" ka Status:\n"+s.text+"\n\n👁️ Views: "+s.views); renderStatus(); }
 window.makeCall=function(){ let n=prompt("Kis Username ko Voice Call karni hai?"); if(n) alert("📞 Calling @"+n+"..."); }
 window.makeVideoCall=function(){ let n=prompt("Kis Username ko Video Call karni hai?"); if(n) alert("🎥 Video Calling @"+n+"..."); }
-window.inviteFriend=function(){ let link="https://malik-whatsapp.vercel.app"; alert("Apne dost ko ye link bhejo:\n"+link); }
+window.inviteFriend=function(){ alert("Apne dost ko ye link bhejo:\nhttps://malik-whatsapp.vercel.app"); }
 window.openAIChat=function(){
   isAIChat=true; currentChat="Malik AI";
   document.getElementById("mainApp").style.display="none"; document.getElementById("chatPage").style.display="block";
-  document.getElementById("chatName").innerText="✨ Malik AI"; document.getElementById("chatAvatar").innerText="✨"; document.getElementById("chatStatus").innerText="Online - AI";
-  let saved=JSON.parse(localStorage.getItem("malik_ai_chat")||'[]'); let html=`<div class="msg2">Salam! Me Malik AI hun ✨ Mujhse kuch bhi pucho.</div>`;
+  document.getElementById("chatName").innerText="✨ Malik AI"; document.getElementById("chatAvatar").innerText="✨"; document.getElementById("chatStatus").innerText="Online - Gemini AI";
+  let saved=JSON.parse(localStorage.getItem("malik_ai_chat")||'[]'); let html=`<div class="msg2">Salam! Me Malik AI hun ✨ Mujhse kuch bhi pucho. Song ke liye .play likho.</div>`;
   saved.forEach(m=>{ if(m.from==="me") html+=`<div class="msg">${m.text}</div>`; else html+=`<div class="msg2"><b>✨ Malik AI</b><br>${m.text}</div>`; });
   document.getElementById("msgs").innerHTML=html;
 }
-function getAIReply(q){ q=q.toLowerCase(); if(q.includes("salam")||q.includes("hi")) return "Walaikum Salam! Kese ho? Me Malik AI hun 😊"; if(q.includes("shayari")) return "Shayari suno:\n\nTeri yaad me dil ne ye kya kar diya,\nMalik Whatsapp pe tera naam likh diya ❤️"; if(q.includes("joke")) return "Joke suno 😂\n\nTeacher: 1 crore mile to kya karoge?\nBacha: Malik Whatsapp banaunga!"; return "Acha sawal hai! Tumne pucha: '"+q+"'. Thora detail me batao, me poori madad karunga ✨"; }
 window.openChat=function(name){
   isAIChat=false; currentChat=name;
   document.getElementById("mainApp").style.display="none"; document.getElementById("chatPage").style.display="block";
-  document.getElementById("chatName").innerText="@"+name; document.getElementById("chatAvatar").innerText=name[0].toUpperCase(); document.getElementById("chatStatus").innerText="Online - Username Only - Number Hidden";
+  document.getElementById("chatName").innerText="@"+name; document.getElementById("chatAvatar").innerText=name[0].toUpperCase(); document.getElementById("chatStatus").innerText="Online - Username Only";
   currentChatId=[me,currentChat].sort().join("_");
   const q=query(collection(db,"messages"), where("chatId","==",currentChatId), orderBy("createdAt"));
-  onSnapshot(q,(snap)=>{ let html=""; snap.forEach(d=>{ let m=d.data(); let content=""; if(m.type==="image") content=`<img src="${m.text}">`; else if(m.type==="video") content=`<video src="${m.text}" controls></video>`; else if(m.type==="voice") content=`<audio src="${m.text}" controls style="width:200px"></audio>`; else content=m.text; if(m.sender===me) html+=`<div class="msg">${content}</div>`; else html+=`<div class="msg2"><b>@${m.sender}</b><br>${content}</div>`; }); if(html=="") html=`<div class="msg2">Salam! Me @${currentChat} hun. Malik Whatsapp pe welcome.</div>`; document.getElementById("msgs").innerHTML=html; });
+  onSnapshot(q,(snap)=>{ let html=""; snap.forEach(d=>{ let m=d.data(); let content=""; if(m.type==="image") content=`<img src="${m.text}">`; else if(m.type==="video") content=`<video src="${m.text}" controls></video>`; else if(m.type==="voice") content=`<audio src="${m.text}" controls style="width:200px"></audio>`; else content=m.text; if(m.sender===me) html+=`<div class="msg">${content}</div>`; else html+=`<div class="msg2"><b>@${m.sender}</b><br>${content}</div>`; }); if(html=="") html=`<div class="msg2">Salam! Me @${currentChat} hun. Malik Whatsapp pe welcome. Song ke liye .play likho.</div>`; document.getElementById("msgs").innerHTML=html; });
 }
 window.closeChat=function(){ document.getElementById("chatPage").style.display="none"; document.getElementById("mainApp").style.display="block"; loadAllUsers(); }
 window.sendMsg=async function(){
   let inp=document.getElementById("msgInput"); let txt=inp.value.trim(); if(!txt) return;
-  if(isAIChat){ let saved=JSON.parse(localStorage.getItem("malik_ai_chat")||'[]'); saved.push({from:"me",text:txt}); localStorage.setItem("malik_ai_chat",JSON.stringify(saved)); document.getElementById("msgs").innerHTML+=`<div class="msg">${txt}</div>`; inp.value=""; setTimeout(()=>{ let reply=getAIReply(txt); let s2=JSON.parse(localStorage.getItem("malik_ai_chat")||'[]'); s2.push({from:"ai",text:reply}); localStorage.setItem("malik_ai_chat",JSON.stringify(s2)); document.getElementById("msgs").innerHTML+=`<div class="msg2"><b>✨ Malik AI</b><br>${reply}</div>`; },800); return; }
-  await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:txt,type:"text",createdAt:serverTimestamp()}); inp.value="";
+  let low=txt.toLowerCase();
+  if(low.startsWith(".play ") || low.startsWith(".song ") || low.startsWith(".video ")){
+    await handleSongCommand(txt);
+    return;
+  }
+  if(isAIChat){
+    let saved=JSON.parse(localStorage.getItem("malik_ai_chat")||'[]'); saved.push({from:"me",text:txt}); localStorage.setItem("malik_ai_chat",JSON.stringify(saved));
+    document.getElementById("msgs").innerHTML+=`<div class="msg">${txt}</div>`; inp.value="";
+    document.getElementById("msgs").innerHTML+=`<div class="msg2" id="aiTyping">✨ Malik AI likh raha hai...</div>`;
+    let reply = await getGeminiReply(txt);
+    document.getElementById("aiTyping")?.remove();
+    let s2=JSON.parse(localStorage.getItem("malik_ai_chat")||'[]'); s2.push({from:"ai",text:reply}); localStorage.setItem("malik_ai_chat",JSON.stringify(s2));
+    document.getElementById("msgs").innerHTML+=`<div class="msg2"><b>✨ Malik AI</b><br>${reply}</div>`;
+    return;
+  }
+  try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:txt,type:"text",createdAt:serverTimestamp()}); }catch(e){ alert("Message nahi gaya: "+e.message); }
+  inp.value="";
 }
-window.sendFile=function(){ let file=document.getElementById("fileInput").files[0]; if(!file) return; let reader=new FileReader(); reader.onload=async function(e){ let type=file.type.startsWith("video")?"video":"image"; if(isAIChat){alert("AI ko Photo mil gayi!");return;} await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:e.target.result,type:type,createdAt:serverTimestamp()}); }; reader.readAsDataURL(file); }
-window.sendLocation=function(){ if(!navigator.geolocation){alert("Location ON karo");return;} navigator.geolocation.getCurrentPosition(async (pos)=>{ let link="https://www.google.com/maps?q="+pos.coords.latitude+","+pos.coords.longitude; let text="📍 Meri Location: "+link; if(isAIChat){alert("AI ko Location mil gayi!");return;} await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:text,type:"text",createdAt:serverTimestamp()}); alert("Location bhej di!"); },()=>{alert("Location ki permission do");}); }
+window.sendFile=function(){
+  let file=document.getElementById("fileInput").files[0]; if(!file){return;}
+  if(file.size > 800000){ alert("Photo / Video boht bari hai, choti wali bhejo - 800KB se kam"); document.getElementById("fileInput").value=""; return; }
+  let reader=new FileReader();
+  reader.onload=async function(e){
+    let type=file.type.startsWith("video")?"video":"image";
+    if(isAIChat){ alert("AI ko Photo mil gayi! Boht achi hai 😍"); document.getElementById("fileInput").value=""; return; }
+    try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:e.target.result,type:type,createdAt:serverTimestamp()}); alert("Photo / Video bhej di gayi ✅"); }catch(err){ alert("Photo nahi gayi: "+err.message); }
+    document.getElementById("fileInput").value="";
+  };
+  reader.readAsDataURL(file);
+}
+window.sendLocation=function(){
+  if(!navigator.geolocation){alert("Location ON karo");return;}
+  navigator.geolocation.getCurrentPosition(async (pos)=>{
+    let link="https://www.google.com/maps?q="+pos.coords.latitude+","+pos.coords.longitude;
+    let text="📍 Meri Location: "+link;
+    if(isAIChat){alert("AI ko Location mil gayi!");return;}
+    await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:text,type:"text",createdAt:serverTimestamp()});
+    alert("Location bhej di!");
+  },()=>{alert("Location ki permission do");});
+}
 window.toggleVoice=async function(){
-  if(!isRecording){ try{ let stream=await navigator.mediaDevices.getUserMedia({audio:true}); mediaRecorder=new MediaRecorder(stream); audioChunks=[]; mediaRecorder.ondataavailable=e=>audioChunks.push(e.data); mediaRecorder.onstop=async ()=>{ let blob=new Blob(audioChunks,{type:"audio/webm"}); let reader=new FileReader(); reader.onload=async function(e){ if(!isAIChat) await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:e.target.result,type:"voice",createdAt:serverTimestamp()}); }; reader.readAsDataURL(blob); }; mediaRecorder.start(); isRecording=true; document.getElementById("recordingBar").style.display="block"; document.getElementById("micBtn").innerText="⏹️"; }catch(e){alert("Mic ki permission do");} } else { mediaRecorder.stop(); isRecording=false; document.getElementById("recordingBar").style.display="none"; document.getElementById("micBtn").innerText="🎤"; }
+  if(!isRecording){
+    try{
+      let stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      try{ mediaRecorder=new MediaRecorder(stream, {mimeType:"audio/webm"}); }catch(e){ mediaRecorder=new MediaRecorder(stream); }
+      audioChunks=[];
+      mediaRecorder.ondataavailable=e=>{ if(e.data.size>0) audioChunks.push(e.data); };
+      mediaRecorder.onstop=async ()=>{
+        try{
+          let blob=new Blob(audioChunks,{type:"audio/webm"});
+          if(blob.size < 1000){ alert("Voice boht choti hai, dobara bolo"); return; }
+          if(blob.size > 800000){ alert("Voice boht lambi hai, choti bolo - 10 sec tak"); return; }
+          let reader=new FileReader();
+          reader.onload=async function(e){
+            if(isAIChat){ alert("AI ko tumhari Voice mil gayi!"); return; }
+            try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:e.target.result,type:"voice",createdAt:serverTimestamp()}); alert("Voice bhej di gayi ✅"); }catch(err){ alert("Voice nahi gayi: "+err.message); }
+          };
+          reader.readAsDataURL(blob);
+        }catch(e){ alert("Voice me masla: "+e.message); }
+      };
+      mediaRecorder.start(); isRecording=true;
+      document.getElementById("recordingBar").style.display="block"; document.getElementById("micBtn").innerText="⏹️";
+    }catch(e){ alert("Mic ki permission do - Browser me Allow dabao"); }
+  } else {
+    try{ mediaRecorder.stop(); }catch(e){}
+    mediaRecorder.stream?.getTracks().forEach(t=>t.stop());
+    isRecording=false; document.getElementById("recordingBar").style.display="none"; document.getElementById("micBtn").innerText="🎤";
+  }
 }
 window.logout=function(){ localStorage.removeItem("malik_user"); location.reload(); }
 
-// LOGIN SAVE - APP KHULTE HI CHECK KARO
 let savedUser = JSON.parse(localStorage.getItem("malik_user") || "null");
 if(savedUser){
   me = savedUser.username; myGmail = savedUser.gmail; myNumber = savedUser.number;
