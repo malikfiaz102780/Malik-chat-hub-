@@ -182,9 +182,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, addDoc, query, where, getDocs, onSnapshot, orderBy, serverTimestamp, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// ===== 👇 YAHAN APNI NAYI GEMINI KEY LAGAO - SIRF IS JAGAH 👇 =====
+// ===== 👇 YAHAN APNI AQ WALI GEMINI KEY LAGAO - SIRF IS JAGAH 👇 =====
 const GEMINI_KEY = "AQ.Ab8RN6JxHw9HjRSZ7NoEyg0TlDZ93QqwRBiho6FApadGsgUHzg";
-// ===== 👆 UPAR WALI LINE ME HI KEY LAGANI HAI 👆 =====
+// ===== 👆 UPAR WALI LINE ME HI KEY LAGANI HAI - AQ wali bhi chalegi 👆 =====
 const BASE = 'https://apis.davidcyriltech.my.id';
 
 const firebaseConfig = { apiKey: "AIzaSyDVSNPWSG_dPSCKG-fDNYI-Jfzlsu7bCzw", authDomain: "malik-fiaz1027.firebaseapp.com", projectId: "malik-fiaz1027", storageBucket: "malik-fiaz1027.firebasestorage.app", messagingSenderId: "225050488876", appId: "1:225050488876:web:59cca6d559509b4b986189", measurementId: "G-RWCQLP95Z5" };
@@ -192,7 +192,7 @@ const app = initializeApp(firebaseConfig); const auth = getAuth(app); const db =
 let me="", myGmail="", myNumber="", currentChat="", currentChatId="", isAIChat=false, tempNumber="", tempOTP="";
 let allUsers=[]; let mediaRecorder=null, audioChunks=[], isRecording=false;
 let myStatusList=[{name:"ap_ka_diwana07", text:"🔥 Peshawar me hun", views:12}];
-let userPresence = {}; // username -> {online, lastSeen}
+let userPresence = {};
 
 function updateMyPresence(online){
   if(!me) return;
@@ -208,7 +208,6 @@ function getPresenceText(username){
     if(diff < 60) return "Last seen " + diff + " min ago";
     return "Last seen " + Math.floor(diff/60) + " hour ago";
   }
-  // Random demo ke liye - taake Offline bhi dikhe
   let arr = ["Online","Last seen 2 min ago","Last seen 5 min ago","Offline - Last seen 1 hour ago","Online"];
   return arr[username.length % arr.length];
 }
@@ -217,24 +216,35 @@ function listenPresence(){
     onSnapshot(collection(db,"presence"), (snap)=>{
       snap.forEach(d=>{ userPresence[d.data().username] = d.data(); });
       renderChats();
-      if(currentChat && !isAIChat){
-        document.getElementById("chatStatus").innerText = getPresenceText(currentChat);
-      }
+      if(currentChat && !isAIChat){ document.getElementById("chatStatus").innerText = getPresenceText(currentChat); }
     });
   }catch(e){}
 }
 
+// ===== GEMINI AI - FIXED - AQ WALI KEY KE LIYE HEADER WALA TAREEQA =====
 async function getGeminiReply(q){
-  if(!GEMINI_KEY || GEMINI_KEY==="APNI_NAYI_KEY_YAHAN_LAGAO"){ return "Bhai pehle Gemini Key lagao, phir me asli AI ki tarah jawab dunga ✨"; }
+  if(!GEMINI_KEY || GEMINI_KEY==="APNI_NAYI_KEY_YAHAN_LAGAO"){
+    return "Bhai pehle Gemini Key lagao ✨";
+  }
   try{
-    let res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + GEMINI_KEY, { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({contents:[{parts:[{text: q}]}]}) });
+    let res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent", {
+      method: "POST",
+      headers: {
+        "Content-Type":"application/json",
+        "x-goog-api-key": GEMINI_KEY
+      },
+      body: JSON.stringify({contents:[{parts:[{text: q}]}]})
+    });
     let data = await res.json();
+    if(data.error){
+      return "Key me masla hai: " + data.error.message;
+    }
     if(data.candidates && data.candidates[0]) return data.candidates[0].content.parts[0].text;
     return "AI se jawab nahi aaya, dobara pucho.";
-  }catch(e){ return "AI me masla aa gaya, dobara pucho."; }
+  }catch(e){ return "AI me masla aa gaya: " + e.message; }
 }
 
-// ===== 🎵 MALIK FIAZ MD - SONG SYSTEM - TUMHARA WALA CODE WEB ME =====
+// ===== 🎵 MALIK FIAZ MD - SONG SYSTEM =====
 async function handleSongCommand(fullText){
   let lower = fullText.toLowerCase().trim();
   let songName = "";
@@ -245,19 +255,14 @@ async function handleSongCommand(fullText){
   if(!songName && (prefixes.some(p=>lower.startsWith(p)) || lower.startsWith(".video "))){ alert("Example: .play pasoori"); return true; }
   if(!songName) return false;
   document.getElementById("msgInput").value = "";
-
-  // STEP 1 - Agar YouTube link hai to direct
   let isUrl = /^https?:\/\/(www\.)?(youtube\.com|youtu\.be)/.test(songName);
   let videoUrl = isUrl ? songName : "";
-
-  // STEP 1 - Thumbnail + Details bhejo - Mishu wala style, Malik wala naam
   let showThumbnail = async (title, artist, duration, thumbnail, views)=>{
     let caption = `╭────────────────────◇\n│ ꧁༒☬ 𝑴𝑨𝑳𝑰𝑲 𝑭𝑰𝑨𝒁 𝑴𝑫 ☬༒꧂\n│  ✿━━━━━━━━━━━━━━━✿\n│ ♡⪼ 🎵 ${title.slice(0,30)}\n│ ♡⪼ 👩‍🎤 ${artist}\n│ ♡⪼ ⏱️ ${duration || 'Unknown'}\n│ ♡⪼ 👁️ ${views || 'N/A'} views\n│ ♡⪼ 📥 Processing...\n╰────────────────────○\n> 🦋⃟ 𝙈𝘼𝙇𝙄𝙆 𝙁𝙄𝘼𝙕 𝙈𝘿 🦋⃟ 💙࿐`;
     let html = `<div class="songCard"><img src="${thumbnail}"><pre style="white-space:pre-wrap;font-family:Arial;font-size:12px">${caption}</pre></div>`;
     if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html}</div>`; }
     else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html,type:"song",createdAt:serverTimestamp()}); }
   };
-
   if(isVideo){
     let ytLink = "https://www.youtube.com/results?search_query=" + encodeURIComponent(songName);
     let html = `🎬 <b>Video: ${songName}</b><br><a href="${ytLink}" target="_blank" style="color:#25d366">▶️ YouTube par Video Dekho</a>`;
@@ -265,8 +270,6 @@ async function handleSongCommand(fullText){
     else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html,type:"song",createdAt:serverTimestamp()}); }
     return true;
   }
-
-  // Search via iTunes - taake Thumbnail + Title mil jaye
   let title = songName, artist = "Unknown Artist", duration = "", thumbnail = "https://i.ytimg.com/vi/default/hqdefault.jpg", views = "";
   try{
     let res = await fetch("https://itunes.apple.com/search?term=" + encodeURIComponent(songName) + "&media=music&limit=1");
@@ -277,14 +280,10 @@ async function handleSongCommand(fullText){
       videoUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(title + " " + artist);
     }
   }catch(e){}
-
   await showThumbnail(title, artist, duration, thumbnail, views);
-
-  // STEP 2 - Download Audio via David Cyril API - Agar URL mila to
   try{
     let searchUrl = videoUrl;
     if(!isUrl){
-      // YouTube search se pehla video nikalne ke liye - Invidious API
       try{
         let sRes = await fetch("https://inv.nadeko.net/api/v1/search?q=" + encodeURIComponent(songName) + "&type=video");
         let sData = await sRes.json();
@@ -293,7 +292,7 @@ async function handleSongCommand(fullText){
     }
     if(searchUrl && searchUrl.includes("youtube.com/watch")){
       let apiUrl = `${BASE}/download/ytmp3?url=${encodeURIComponent(searchUrl)}`;
-      let { data } = await fetch(apiUrl).then(r=>r.json()).then(d=>({data:d})).catch(()=>({data:null}));
+      let data = await fetch(apiUrl).then(r=>r.json());
       let downloadUrl = data?.result?.download_url || data?.result?.downloadUrl || data?.result?.url || data?.url || data?.link || data?.result?.download?.url;
       if(downloadUrl){
         let html2 = `<div class="songCard"><b>🎵 ${title}</b><br><small>👩‍🎤 ${artist} | ⏱️ ${duration}</small><br><audio controls style="width:100%;margin-top:8px" src="${downloadUrl}"></audio><br><a href="${downloadUrl}" download style="color:#25d366">⬇️ MP3 Download Karo</a><br><small>🦋 MALIK FIAZ MD</small></div>`;
@@ -302,7 +301,6 @@ async function handleSongCommand(fullText){
         return true;
       }
     }
-    // Fallback - iTunes Preview
     let itRes = await fetch("https://itunes.apple.com/search?term=" + encodeURIComponent(songName) + "&media=music&limit=1");
     let itData = await itRes.json();
     if(itData.results && itData.results.length){
@@ -430,7 +428,6 @@ window.sendMsg=async function(){
   try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:txt,type:"text",createdAt:serverTimestamp()}); }catch(e){ alert("Message nahi gaya: "+e.message); }
   inp.value="";
 }
-// ===== PIC - FIXED - COMPRESS KARKE BHEJTA HAI =====
 function compressImage(file, cb){
   let reader = new FileReader();
   reader.onload = function(e){
@@ -457,14 +454,12 @@ window.sendFile=function(){
     let reader=new FileReader();
     reader.onload=async function(e){
       if(isAIChat){ alert("AI ko Video mil gayi!"); return; }
-      // Pehle screen par dikhao - taake nazar aaye
       document.getElementById("msgs").innerHTML += `<div class="msg"><video src="${e.target.result}" controls></video></div>`;
       try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:e.target.result,type:"video",createdAt:serverTimestamp()}); }catch(err){ alert("Video nahi gayi: "+err.message); }
     };
     reader.readAsDataURL(file);
     return;
   }
-  // Image - Compress karke bhejo
   compressImage(file, async function(compressed){
     if(isAIChat){ alert("AI ko Photo mil gayi! Boht achi hai 😍"); return; }
     document.getElementById("msgs").innerHTML += `<div class="msg"><img src="${compressed}"></div>`;
@@ -481,7 +476,6 @@ window.sendLocation=function(){
     alert("Location bhej di!");
   },()=>{alert("Location ki permission do");});
 }
-// ===== VOICE - FIXED - AB NAZAR AAYEGI =====
 window.toggleVoice=async function(){
   if(!isRecording){
     try{
@@ -495,17 +489,15 @@ window.toggleVoice=async function(){
           if(blob.size < 500){ alert("Voice boht choti hai, 2 sec tak bolo"); return; }
           let reader=new FileReader();
           reader.onload=async function(e){
-            // Pehle screen par dikhao - taake tumhe nazar aaye
             document.getElementById("msgs").innerHTML += `<div class="msg"><audio src="${e.target.result}" controls style="width:220px"></audio><br><small>🎤 Voice - Tumhari</small></div>`;
             if(isAIChat){ alert("AI ko tumhari Voice mil gayi!"); return; }
-            try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:e.target.result,type:"voice",createdAt:serverTimestamp()}); alert("Voice bhej di gayi ✅"); }catch(err){ alert("Voice nahi gayi, lekin tumhe nazar aa rahi hai: "+err.message); }
+            try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:e.target.result,type:"voice",createdAt:serverTimestamp()}); alert("Voice bhej di gayi ✅"); }catch(err){ alert("Voice nahi gayi: "+err.message); }
           };
           reader.readAsDataURL(blob);
         }catch(e){ alert("Voice me masla: "+e.message); }
       };
       mediaRecorder.start(); isRecording=true;
       document.getElementById("recordingBar").style.display="block"; document.getElementById("micBtn").innerText="⏹️";
-      // Auto stop after 15 sec - taake bari na ho
       setTimeout(()=>{ if(isRecording){ try{ mediaRecorder.stop(); }catch(e){} mediaRecorder.stream?.getTracks().forEach(t=>t.stop()); isRecording=false; document.getElementById("recordingBar").style.display="none"; document.getElementById("micBtn").innerText="🎤"; } }, 15000);
     }catch(e){ alert("Mic ki permission do - Browser me Allow dabao"); }
   } else {
