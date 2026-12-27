@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malik Whatsapp</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0b141a;color:#fff;max-width:480px;margin:auto}
+.top{background:#075e54;padding:15px}
+.top b{font-size:22px}.top small{font-size:12px;color:#d9fdd3}
+.card{background:#111b21;padding:15px;border-radius:12px;margin:10px}
+input{width:100%;padding:12px;border-radius:10px;border:none;outline:none;margin-top:10px;color:#000;font-size:15px}
+button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
+.user{display:flex;gap:12px;align-items:center;background:#202c33;padding:11px;border-radius:12px;margin:10px;cursor:pointer}
+.avatar{width:46px;height:46px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold}
+.tabs{display:flex;background:#075e54}.tabs div{flex:1;text-align:center;padding:12px;cursor:pointer}.tabs .active{border-bottom:3px solid #fff;font-weight:bold}
+.page{display:none}.page.active{display:block}
+.chatHead{background:#202c33;padding:12px;display:flex;gap:10px;align-items:center}
+.msgs{height:62vh;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{background:#005c4b;padding:9px 12px;border-radius:10px;max-width:82%;align-self:flex-end}
+.msg2{background:#202c33;align-self:flex-start}
+.sendRow{display:flex;gap:8px;padding:10px;background:#0b141a;position:fixed;bottom:0;width:100%;max-width:480px}
+.sendRow input{margin:0}.sendRow button{width:75px;margin:0}
+.note{font-size:12px;color:#aebac1;margin-top:8px;line-height:18px}
+</style>
+</head>
+<body>
+
+<div id="loginPage">
+<div class="top"><b>Malik Whatsapp</b><br><small>Malik Fayaz ki apni Whatsapp - Gmail + Username Only</small></div>
+<div class="card">
+<h3>Login / Account Banao</h3>
+<input id="gmailInput" placeholder="Apni Gmail Likho">
+<input id="userInput" placeholder="Apna Username Banao - jaise malik_fiaz">
+<input id="passInput" type="password" placeholder="Password Banao - 6 se zyada">
+<button onclick="doLogin()">Login Karo</button>
+<p class="note" id="loginMsg">No Number, No OTP. Sirf Gmail + Username. Number Hidden rahega.</p>
+</div>
+</div>
+
+<div id="mainApp" style="display:none">
+<div class="top"><b>Malik Whatsapp</b><br><small id="myProfile"></small></div>
+<div class="tabs"><div class="active" onclick="showTab('chats',this)">Chats</div><div onclick="showTab('setting',this)">Setting</div></div>
+<div id="chats" class="page active">
+<input id="searchBox" placeholder="Username Search Karo..." oninput="searchUser()" style="margin:10px;width:calc(100% - 20px)">
+<div id="searchResult"></div>
+<div id="chatList"></div>
+<button onclick="createGroup()">+ New Group Banao</button>
+</div>
+<div id="setting" class="page"><div class="card"><b>Meri Profile</b><p id="profileDetail" style="margin-top:8px"></p><button onclick="logout()" style="background:red">Logout</button></div></div>
+</div>
+
+<div id="chatPage" style="display:none">
+<div class="chatHead"><span onclick="closeChat()" style="cursor:pointer;font-size:20px">⬅</span><div class="avatar" id="chatAvatar">M</div><div><b id="chatName"></b><br><small style="color:#25d366">Online - Username Only</small></div></div>
+<div class="msgs" id="msgs"></div>
+<div class="sendRow"><input id="msgInput" placeholder="Message likho..."><button onclick="sendMsg()">Send</button></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, query, where, getDocs, onSnapshot, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDVSNPWSG_dPSCKG-fDNYI-Jfzlsu7bCzw",
+  authDomain: "malik-fiaz1027.firebaseapp.com",
+  projectId: "malik-fiaz1027",
+  storageBucket: "malik-fiaz1027.firebasestorage.app",
+  messagingSenderId: "225050488876",
+  appId: "1:225050488876:web:59cca6d559509b4b986189",
+  measurementId: "G-RWCQLP95Z5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let me = "", myGmail = "", currentChat = "", currentChatId = "";
+let allUsers = [];
+
+window.doLogin = async function(){
+  let g = document.getElementById("gmailInput").value.trim();
+  let u = document.getElementById("userInput").value.trim().replaceAll(" ","_");
+  let p = document.getElementById("passInput").value;
+  if(!g.includes("@")){alert("Sahi Gmail likho");return;}
+  if(!u){alert("Username likho");return;}
+  if(p.length < 6){alert("Password 6 se zyada likho");return;}
+  document.getElementById("loginMsg").innerText = "Login ho raha hai... ruko";
+  try{
+    try{ await createUserWithEmailAndPassword(auth, g, p); }
+    catch(e){ await signInWithEmailAndPassword(auth, g, p); }
+    await addDoc(collection(db, "users"), { username: u, gmail: g, createdAt: serverTimestamp() });
+    me = u; myGmail = g;
+    document.getElementById("loginPage").style.display="none";
+    document.getElementById("mainApp").style.display="block";
+    document.getElementById("myProfile").innerText = "@"+me+" | "+myGmail+" | Number Hidden";
+    document.getElementById("profileDetail").innerHTML = "Gmail: <b>"+myGmail+"</b><br>Username: <b>@"+me+"</b><br>Number: <b>Hidden</b><br>App: <b>Malik Whatsapp</b>";
+    loadAllUsers();
+  }catch(err){ alert("Error: " + err.message); document.getElementById("loginMsg").innerText = "Dobara koshish karo"; }
+}
+
+async function loadAllUsers(){
+  const q = query(collection(db, "users"));
+  const snap = await getDocs(q);
+  let seen = new Set(); allUsers = [];
+  snap.forEach(d=>{ let data = d.data(); if(!seen.has(data.username)){ seen.add(data.username); allUsers.push(data); } });
+  renderChats();
+}
+function renderChats(){
+  let h = "";
+  allUsers.forEach(u=>{
+    if(u.username === me) return;
+    h += `<div class="user" onclick="openChat('${u.username}')"><div class="avatar">${u.username[0].toUpperCase()}</div><div><b>@${u.username}</b><br><small>Click karke baat karo - Number Hidden</small></div></div>`;
+  });
+  if(h=="") h = `<div class="card">Abhi koi user nahi hai. Apne dost ko ye link bhejo, wo apna Username banayega to yahan aa jayega.</div>`;
+  document.getElementById("chatList").innerHTML = h;
+}
+window.showTab = function(id,el){document.querySelectorAll(".tabs div").forEach(d=>d.classList.remove("active"));el.classList.add("active");document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");}
+window.searchUser = function(){
+  let q = document.getElementById("searchBox").value.toLowerCase().trim();
+  if(!q){document.getElementById("searchResult").innerHTML="";return;}
+  let f = allUsers.filter(u=>u.username.toLowerCase().includes(q) && u.username!==me);
+  let html = "";
+  if(f.length==0) html = `<div class="card">Koi user nahi mila. Usko bolo wo bhi is link se apna Username banaye.</div>`;
+  f.forEach(u=>{ html += `<div class="user" onclick="openChat('${u.username}')"><div class="avatar">${u.username[0].toUpperCase()}</div><div><b>@${u.username} - MIL GAYA ✅</b><br><small>Click karo - Chat khul jayegi</small></div></div>`; });
+  document.getElementById("searchResult").innerHTML = html;
+}
+window.createGroup = function(){ let g = prompt("Group ka naam likho"); if(g){ alert("Group ban gaya: " + g); } }
+window.openChat = function(name){
+  currentChat = name;
+  document.getElementById("mainApp").style.display="none";
+  document.getElementById("chatPage").style.display="block";
+  document.getElementById("chatName").innerText = "@"+name;
+  document.getElementById("chatAvatar").innerText = name[0].toUpperCase();
+  let chatId = [me, currentChat].sort().join("_");
+  currentChatId = chatId;
+  const q = query(collection(db, "messages"), where("chatId","==",chatId), orderBy("createdAt"));
+  onSnapshot(q, (snap)=>{
+    let html = "";
+    snap.forEach(d=>{
+      let m = d.data();
+      if(m.sender === me) html += `<div class="msg">${m.text}</div>`;
+      else html += `<div class="msg2"><b>@${m.sender}</b><br>${m.text}</div>`;
+    });
+    if(html=="") html = `<div class="msg2">Salam! Me @${currentChat} hun. Malik Whatsapp pe welcome.</div>`;
+    document.getElementById("msgs").innerHTML = html;
+  });
+}
+window.closeChat = function(){ document.getElementById("chatPage").style.display="none"; document.getElementById("mainApp").style.display="block"; loadAllUsers(); }
+window.sendMsg = async function(){
+  let inp = document.getElementById("msgInput");
+  let txt = inp.value.trim(); if(!txt) return;
+  await addDoc(collection(db, "messages"), { chatId: currentChatId, sender: me, receiver: currentChat, text: txt, createdAt: serverTimestamp() });
+  inp.value = "";
+}
+window.logout = function(){ location.reload(); }
+</script>
+</body>
+</html>
