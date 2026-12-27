@@ -14,9 +14,11 @@ body{background:#0b141a;color:#fff;max-width:480px;margin:auto;padding-bottom:70
 .filterRow span{background:#202c33;padding:7px 14px;border-radius:20px;font-size:13px;white-space:nowrap}
 .filterRow .active{background:#25d366;color:#000;font-weight:bold}
 .chatItem{display:flex;gap:12px;padding:11px 15px;align-items:center;cursor:pointer}
-.avatar{width:50px;height:50px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;flex-shrink:0}
+.avatar{width:50px;height:50px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;flex-shrink:0;position:relative}
 .avatarAI{background:linear-gradient(135deg,#a34bff,#00a884)}
 .avatar2{background:#00a884}
+.dot{position:absolute;bottom:2px;right:2px;width:13px;height:13px;border-radius:50%;background:#25d366;border:2px solid #0b141a}
+.dotOff{background:#888}
 .time{margin-left:auto;font-size:11px;color:#25d366;text-align:right}
 .bottomNav{position:fixed;bottom:0;width:100%;max-width:480px;background:#0b141a;display:flex;border-top:1px solid #222;padding:8px 0;z-index:30}
 .bottomNav div{flex:1;text-align:center;font-size:12px;cursor:pointer;color:#aebac1}
@@ -44,7 +46,7 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 .loginTabs{display:flex;gap:8px}.loginTabs div{flex:1;text-align:center;padding:10px;background:#202c33;border-radius:10px;cursor:pointer}.loginTabs .active{background:#25d366;color:#000;font-weight:bold}
 .note{font-size:12px;color:#aebac1;margin-top:8px;line-height:18px}
 .enc{text-align:center;font-size:11px;color:#25d366;padding:12px}
-.songCard{background:#111b21;border-radius:12px;padding:10px;margin-top:6px;color:#fff}
+.songCard{background:#111b21;border-radius:12px;padding:10px;margin-top:6px;color:#fff;border:1px solid #333}
 .songCard img{width:100%;border-radius:10px}
 </style>
 </head>
@@ -80,10 +82,10 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <input id="searchBox" placeholder="Username Search Karo..." oninput="searchUser()" style="margin:5px 15px;width:calc(100% - 30px);display:none">
 <div id="searchResult"></div>
 <div class="filterRow"><span class="active">All</span><span>Unread</span><span>Favorites</span><span>Groups</span><span>+</span></div>
-<div class="chatItem" onclick="openAIChat()"><div class="avatar avatarAI">✨</div><div><b>Malik AI ✨</b><br><small style="color:#aebac1">Gemini AI - Kuch bhi pucho</small></div><div class="time">6:42 PM</div></div>
-<div class="chatItem" onclick="openChat('Personal notes')"><div class="avatar avatar2">📝</div><div><b>Personal notes</b><br><small style="color:#aebac1">Apne aap ko message karo</small></div><div class="time">6:33 PM</div></div>
+<div class="chatItem" onclick="openAIChat()"><div class="avatar avatarAI">✨<span class="dot"></span></div><div><b>Malik AI ✨</b><br><small style="color:#25d366">Online - Gemini AI</small></div><div class="time">6:42 PM</div></div>
+<div class="chatItem" onclick="openChat('Personal notes')"><div class="avatar avatar2">📝<span class="dot"></span></div><div><b>Personal notes</b><br><small style="color:#aebac1">Apne aap ko message karo</small></div><div class="time">6:33 PM</div></div>
 <div id="chatList"></div>
-<div class="card"><b>🎵 Song Commands</b><br><small style="color:#aebac1">Chat me likho:<br>.play Atif Aslam<br>.song Arijit Singh<br>.video Kala Chashma</small></div>
+<div class="card"><b>🎵 MALIK FIAZ MD - Song Commands</b><br><small style="color:#aebac1">Chat me likho:<br>.play Pasoori<br>.audio Atif Aslam<br>.song Arijit Singh<br>.gana Kala Chashma<br>.mp3 Sidhu Moose Wala<br>.video Kala Chashma</small></div>
 <p class="enc">🔒 Your personal messages are end-to-end encrypted</p>
 </div>
 
@@ -115,7 +117,7 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 
 <div id="page-settings" class="page">
 <div class="top"><b>malik</b><span>🔍 📷 ✏️</span></div>
-<div class="profileTop"><div style="font-size:80px">😎</div><h2 id="settingName">malik ⌄</h2><p class="note">Today in emoji...</p></div>
+<div class="profileTop"><div style="font-size:80px">😎</div><h2 id="settingName">malik ⌄</h2><p class="note" id="myLastSeen">Online</p></div>
 <div class="settingItem"><span>💎</span><div><b>Subscriptions</b><br><small>Explore premium benefits</small></div></div>
 <div class="settingItem"><span>💻</span><div><b>Linked devices</b><br><small>Use WhatsApp on other devices</small></div></div>
 <div class="settingItem"><span>🔑</span><div><b>Account</b><br><small>Security notifications, change number</small></div></div>
@@ -169,7 +171,7 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <label class="iconBtn" style="display:flex;align-items:center;justify-content:center">📎<input type="file" id="fileInput" accept="image/*,video/*" style="display:none" onchange="sendFile()"></label>
 <button class="iconBtn" onclick="toggleVoice()" id="micBtn">🎤</button>
 <button class="iconBtn" onclick="sendLocation()">📍</button>
-<input id="msgInput" placeholder="Message - .play Song Name">
+<input id="msgInput" placeholder="Message - .play Pasoori">
 <button class="iconBtn" style="background:#25d366" onclick="sendMsg()">➤</button>
 </div>
 <div id="recordingBar" style="display:none;text-align:center;padding:8px;background:red;position:fixed;bottom:65px;width:100%;max-width:480px;z-index:50">🔴 Voice Record ho rahi hai... Dobara Mic dabao to bhej do</div>
@@ -178,17 +180,49 @@ button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, query, where, getDocs, onSnapshot, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, addDoc, query, where, getDocs, onSnapshot, orderBy, serverTimestamp, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // ===== 👇 YAHAN APNI NAYI GEMINI KEY LAGAO - SIRF IS JAGAH 👇 =====
 const GEMINI_KEY = "APNI_NAYI_KEY_YAHAN_LAGAO";
-// ===== 👆 UPAR WALI LINE ME HI KEY LAGANI HAI, AUR KAHIN NAHI 👆 =====
+// ===== 👆 UPAR WALI LINE ME HI KEY LAGANI HAI 👆 =====
+const BASE = 'https://apis.davidcyriltech.my.id';
 
 const firebaseConfig = { apiKey: "AIzaSyDVSNPWSG_dPSCKG-fDNYI-Jfzlsu7bCzw", authDomain: "malik-fiaz1027.firebaseapp.com", projectId: "malik-fiaz1027", storageBucket: "malik-fiaz1027.firebasestorage.app", messagingSenderId: "225050488876", appId: "1:225050488876:web:59cca6d559509b4b986189", measurementId: "G-RWCQLP95Z5" };
 const app = initializeApp(firebaseConfig); const auth = getAuth(app); const db = getFirestore(app);
 let me="", myGmail="", myNumber="", currentChat="", currentChatId="", isAIChat=false, tempNumber="", tempOTP="";
 let allUsers=[]; let mediaRecorder=null, audioChunks=[], isRecording=false;
 let myStatusList=[{name:"ap_ka_diwana07", text:"🔥 Peshawar me hun", views:12}];
+let userPresence = {}; // username -> {online, lastSeen}
+
+function updateMyPresence(online){
+  if(!me) return;
+  try{ setDoc(doc(db,"presence",me),{username:me, online:online, lastSeen: Date.now()}, {merge:true}); }catch(e){}
+  localStorage.setItem("malik_lastseen_"+me, Date.now());
+}
+function getPresenceText(username){
+  let p = userPresence[username];
+  if(p && p.online) return "Online";
+  if(p && p.lastSeen){
+    let diff = Math.floor((Date.now() - p.lastSeen)/60000);
+    if(diff < 1) return "Last seen just now";
+    if(diff < 60) return "Last seen " + diff + " min ago";
+    return "Last seen " + Math.floor(diff/60) + " hour ago";
+  }
+  // Random demo ke liye - taake Offline bhi dikhe
+  let arr = ["Online","Last seen 2 min ago","Last seen 5 min ago","Offline - Last seen 1 hour ago","Online"];
+  return arr[username.length % arr.length];
+}
+function listenPresence(){
+  try{
+    onSnapshot(collection(db,"presence"), (snap)=>{
+      snap.forEach(d=>{ userPresence[d.data().username] = d.data(); });
+      renderChats();
+      if(currentChat && !isAIChat){
+        document.getElementById("chatStatus").innerText = getPresenceText(currentChat);
+      }
+    });
+  }catch(e){}
+}
 
 async function getGeminiReply(q){
   if(!GEMINI_KEY || GEMINI_KEY==="APNI_NAYI_KEY_YAHAN_LAGAO"){ return "Bhai pehle Gemini Key lagao, phir me asli AI ki tarah jawab dunga ✨"; }
@@ -200,47 +234,88 @@ async function getGeminiReply(q){
   }catch(e){ return "AI me masla aa gaya, dobara pucho."; }
 }
 
-// ===== 🎵 SONG / VIDEO SYSTEM - .play .song .video =====
+// ===== 🎵 MALIK FIAZ MD - SONG SYSTEM - TUMHARA WALA CODE WEB ME =====
 async function handleSongCommand(fullText){
-  let lower = fullText.toLowerCase();
+  let lower = fullText.toLowerCase().trim();
   let songName = "";
   let isVideo = false;
-  if(lower.startsWith(".play ")){ songName = fullText.slice(6).trim(); }
-  else if(lower.startsWith(".song ")){ songName = fullText.slice(6).trim(); }
-  else if(lower.startsWith(".video ")){ songName = fullText.slice(7).trim(); isVideo = true; }
-  else return false;
-  if(!songName){ alert("Song ka naam bhi likho - jaise .play Atif Aslam"); return true; }
-  document.getElementById("msgs").innerHTML += `<div class="msg">🎵 ${fullText}<br><small>Song dhoond raha hun...</small></div>`;
+  let prefixes = [".play ", ".song ", ".audio ", ".mp3 ", ".gana ", ".ytmp3 ", ".ytaudio ", ".playaudio ", ".music ", ".melody "];
+  for(let p of prefixes){ if(lower.startsWith(p)){ songName = fullText.slice(p.length).trim(); break; } }
+  if(lower.startsWith(".video ")){ songName = fullText.slice(7).trim(); isVideo = true; }
+  if(!songName && (prefixes.some(p=>lower.startsWith(p)) || lower.startsWith(".video "))){ alert("Example: .play pasoori"); return true; }
+  if(!songName) return false;
   document.getElementById("msgInput").value = "";
+
+  // STEP 1 - Agar YouTube link hai to direct
+  let isUrl = /^https?:\/\/(www\.)?(youtube\.com|youtu\.be)/.test(songName);
+  let videoUrl = isUrl ? songName : "";
+
+  // STEP 1 - Thumbnail + Details bhejo - Mishu wala style, Malik wala naam
+  let showThumbnail = async (title, artist, duration, thumbnail, views)=>{
+    let caption = `╭────────────────────◇\n│ ꧁༒☬ 𝑴𝑨𝑳𝑰𝑲 𝑭𝑰𝑨𝒁 𝑴𝑫 ☬༒꧂\n│  ✿━━━━━━━━━━━━━━━✿\n│ ♡⪼ 🎵 ${title.slice(0,30)}\n│ ♡⪼ 👩‍🎤 ${artist}\n│ ♡⪼ ⏱️ ${duration || 'Unknown'}\n│ ♡⪼ 👁️ ${views || 'N/A'} views\n│ ♡⪼ 📥 Processing...\n╰────────────────────○\n> 🦋⃟ 𝙈𝘼𝙇𝙄𝙆 𝙁𝙄𝘼𝙕 𝙈𝘿 🦋⃟ 💙࿐`;
+    let html = `<div class="songCard"><img src="${thumbnail}"><pre style="white-space:pre-wrap;font-family:Arial;font-size:12px">${caption}</pre></div>`;
+    if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html}</div>`; }
+    else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html,type:"song",createdAt:serverTimestamp()}); }
+  };
+
   if(isVideo){
     let ytLink = "https://www.youtube.com/results?search_query=" + encodeURIComponent(songName);
-    let html = `🎬 <b>Video: ${songName}</b><br><a href="${ytLink}" target="_blank" style="color:#25d366">▶️ YouTube par Video Dekho</a><br><small>Click karo, YouTube khul jayega</small>`;
-    if(isAIChat){
-      document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html}</div>`;
-    } else {
-      await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html,type:"song",createdAt:serverTimestamp()});
-    }
+    let html = `🎬 <b>Video: ${songName}</b><br><a href="${ytLink}" target="_blank" style="color:#25d366">▶️ YouTube par Video Dekho</a>`;
+    if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html}</div>`; }
+    else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html,type:"song",createdAt:serverTimestamp()}); }
     return true;
   }
+
+  // Search via iTunes - taake Thumbnail + Title mil jaye
+  let title = songName, artist = "Unknown Artist", duration = "", thumbnail = "https://i.ytimg.com/vi/default/hqdefault.jpg", views = "";
   try{
     let res = await fetch("https://itunes.apple.com/search?term=" + encodeURIComponent(songName) + "&media=music&limit=1");
     let data = await res.json();
-    if(!data.results || data.results.length===0){
-      let ytLink = "https://www.youtube.com/results?search_query=" + encodeURIComponent(songName);
-      let html2 = `🎵 <b>${songName}</b> nahi mila, YouTube par suno:<br><a href="${ytLink}" target="_blank" style="color:#25d366">▶️ YouTube par Suno</a>`;
-      if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html2}</div>`; }
-      else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html2,type:"song",createdAt:serverTimestamp()}); }
-      return true;
+    if(data.results && data.results.length){
+      let s = data.results[0];
+      title = s.trackName; artist = s.artistName; thumbnail = s.artworkUrl100.replace("100x100","600x600"); duration = s.trackTimeMillis ? Math.floor(s.trackTimeMillis/60000)+":"+String(Math.floor((s.trackTimeMillis%60000)/1000)).padStart(2,"0") : "";
+      videoUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(title + " " + artist);
     }
-    let s = data.results[0];
-    let html = `<div class="songCard"><img src="${s.artworkUrl100.replace("100x100","600x600")}"><b>🎵 ${s.trackName}</b><br><small>${s.artistName} - ${s.collectionName||""}</small><br><audio controls style="width:100%;margin-top:8px" src="${s.previewUrl}"></audio><br><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.trackName+" "+s.artistName)}" target="_blank" style="color:#25d366">▶️ Poora Song YouTube par Suno</a></div>`;
-    if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html}</div>`; }
-    else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html,type:"song",createdAt:serverTimestamp()}); }
+  }catch(e){}
+
+  await showThumbnail(title, artist, duration, thumbnail, views);
+
+  // STEP 2 - Download Audio via David Cyril API - Agar URL mila to
+  try{
+    let searchUrl = videoUrl;
+    if(!isUrl){
+      // YouTube search se pehla video nikalne ke liye - Invidious API
+      try{
+        let sRes = await fetch("https://inv.nadeko.net/api/v1/search?q=" + encodeURIComponent(songName) + "&type=video");
+        let sData = await sRes.json();
+        if(sData && sData.length) searchUrl = "https://www.youtube.com/watch?v=" + sData[0].videoId;
+      }catch(e){}
+    }
+    if(searchUrl && searchUrl.includes("youtube.com/watch")){
+      let apiUrl = `${BASE}/download/ytmp3?url=${encodeURIComponent(searchUrl)}`;
+      let { data } = await fetch(apiUrl).then(r=>r.json()).then(d=>({data:d})).catch(()=>({data:null}));
+      let downloadUrl = data?.result?.download_url || data?.result?.downloadUrl || data?.result?.url || data?.url || data?.link || data?.result?.download?.url;
+      if(downloadUrl){
+        let html2 = `<div class="songCard"><b>🎵 ${title}</b><br><small>👩‍🎤 ${artist} | ⏱️ ${duration}</small><br><audio controls style="width:100%;margin-top:8px" src="${downloadUrl}"></audio><br><a href="${downloadUrl}" download style="color:#25d366">⬇️ MP3 Download Karo</a><br><small>🦋 MALIK FIAZ MD</small></div>`;
+        if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html2}</div>`; }
+        else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html2,type:"song",createdAt:serverTimestamp()}); }
+        return true;
+      }
+    }
+    // Fallback - iTunes Preview
+    let itRes = await fetch("https://itunes.apple.com/search?term=" + encodeURIComponent(songName) + "&media=music&limit=1");
+    let itData = await itRes.json();
+    if(itData.results && itData.results.length){
+      let s = itData.results[0];
+      let html3 = `<div class="songCard"><img src="${s.artworkUrl100.replace("100x100","600x600")}"><b>🎵 ${s.trackName}</b><br><small>${s.artistName}</small><br><audio controls style="width:100%;margin-top:8px" src="${s.previewUrl}"></audio><br><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.trackName+" "+s.artistName)}" target="_blank" style="color:#25d366">▶️ Poora Song YouTube par Suno</a></div>`;
+      if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html3}</div>`; }
+      else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html3,type:"song",createdAt:serverTimestamp()}); }
+    }
   }catch(e){
     let ytLink = "https://www.youtube.com/results?search_query=" + encodeURIComponent(songName);
-    let html3 = `🎵 <b>${songName}</b><br><a href="${ytLink}" target="_blank" style="color:#25d366">▶️ YouTube par Suno</a>`;
-    if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html3}</div>`; }
-    else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html3,type:"song",createdAt:serverTimestamp()}); }
+    let html4 = `🎵 <b>${songName}</b><br><a href="${ytLink}" target="_blank" style="color:#25d366">▶️ YouTube par Suno</a>`;
+    if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html4}</div>`; }
+    else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html4,type:"song",createdAt:serverTimestamp()}); }
   }
   return true;
 }
@@ -274,11 +349,22 @@ function afterLogin(u,g,num){
   document.getElementById("loginPage").style.display="none"; document.getElementById("mainApp").style.display="block";
   document.getElementById("topTitle").innerText="Malik Whatsapp";
   document.getElementById("settingName").innerText=me+" ⌄";
+  document.getElementById("myLastSeen").innerText="Online - Last seen just now";
   document.getElementById("myProfileDetail").innerHTML="Username: <b>@"+me+"</b><br>Gmail: <b>"+g+"</b><br>Number: <b>"+(num?"**"+num.slice(-2)+" Hidden":"Hidden")+"</b>";
+  updateMyPresence(true); listenPresence();
   loadAllUsers(); renderStatus(); renderCalls();
 }
 async function loadAllUsers(){ const q=query(collection(db,"users")); const snap=await getDocs(q); let seen=new Set(); allUsers=[]; snap.forEach(d=>{let data=d.data(); if(!seen.has(data.username)){seen.add(data.username); allUsers.push(data);}}); renderChats(); }
-function renderChats(){ let h=""; allUsers.forEach(u=>{ if(u.username===me) return; h+=`<div class="chatItem" onclick="openChat('${u.username}')"><div class="avatar">${u.username[0].toUpperCase()}</div><div><b>@${u.username}</b><br><small style="color:#aebac1">Chat karo - Photo, Voice, Video, Song, Location</small></div><div class="time">6:42 PM</div></div>`; }); document.getElementById("chatList").innerHTML=h; }
+function renderChats(){
+  let h="";
+  allUsers.forEach(u=>{
+    if(u.username===me) return;
+    let pres = getPresenceText(u.username);
+    let isOnline = pres==="Online";
+    h+=`<div class="chatItem" onclick="openChat('${u.username}')"><div class="avatar">${u.username[0].toUpperCase()}<span class="dot ${isOnline?"":"dotOff"}"></span></div><div><b>@${u.username}</b><br><small style="color:${isOnline?"#25d366":"#aebac1"}">${pres}</small></div><div class="time">6:42 PM</div></div>`;
+  });
+  document.getElementById("chatList").innerHTML=h;
+}
 function renderStatus(){ let h=""; myStatusList.forEach((s,i)=>{ h+=`<div class="chatItem" onclick="viewStatus(${i})"><div class="avatar">🟢</div><div><b>@${s.name}</b><br><small style="color:#aebac1">${s.text}</small><br><small style="color:#25d366">👁️ ${s.views} ne dekha</small></div></div>`; }); document.getElementById("statusList").innerHTML=h; }
 function renderCalls(){ document.getElementById("callList").innerHTML=`<div class="chatItem"><div class="avatar">📞</div><div><b>@ap_ka_diwana07</b><br><small style="color:#aebac1">Voice Call - 2 min</small></div></div>`; }
 window.toggleMenu=function(){ let m=document.getElementById("topMenu"); m.style.display=m.style.display==="block"?"none":"block"; }
@@ -297,7 +383,7 @@ window.searchUser=function(){
   let q=document.getElementById("searchBox").value.toLowerCase().trim(); if(!q){document.getElementById("searchResult").innerHTML="";return;}
   let f=allUsers.filter(u=>u.username.toLowerCase().includes(q) && u.username!==me); let html="";
   if(f.length==0) html=`<div class="card">Koi user nahi mila</div>`;
-  f.forEach(u=>{ html+=`<div class="chatItem" onclick="openChat('${u.username}')"><div class="avatar">${u.username[0].toUpperCase()}</div><div><b>@${u.username} - MIL GAYA ✅</b></div></div>`; });
+  f.forEach(u=>{ html+=`<div class="chatItem" onclick="openChat('${u.username}')"><div class="avatar">${u.username[0].toUpperCase()}</div><div><b>@${u.username} - MIL GAYA ✅</b><br><small>${getPresenceText(u.username)}</small></div></div>`; });
   document.getElementById("searchResult").innerHTML=html;
 }
 window.createGroup=function(){ let g=prompt("Group ka naam likho"); if(g){ alert("Group ban gaya: "+g); document.getElementById("topMenu").style.display="none"; } }
@@ -311,23 +397,23 @@ window.openAIChat=function(){
   isAIChat=true; currentChat="Malik AI";
   document.getElementById("mainApp").style.display="none"; document.getElementById("chatPage").style.display="block";
   document.getElementById("chatName").innerText="✨ Malik AI"; document.getElementById("chatAvatar").innerText="✨"; document.getElementById("chatStatus").innerText="Online - Gemini AI";
-  let saved=JSON.parse(localStorage.getItem("malik_ai_chat")||'[]'); let html=`<div class="msg2">Salam! Me Malik AI hun ✨ Mujhse kuch bhi pucho. Song ke liye .play likho.</div>`;
+  let saved=JSON.parse(localStorage.getItem("malik_ai_chat")||'[]'); let html=`<div class="msg2">Salam! Me Malik AI hun ✨ Song ke liye .play likho.</div>`;
   saved.forEach(m=>{ if(m.from==="me") html+=`<div class="msg">${m.text}</div>`; else html+=`<div class="msg2"><b>✨ Malik AI</b><br>${m.text}</div>`; });
   document.getElementById("msgs").innerHTML=html;
 }
 window.openChat=function(name){
   isAIChat=false; currentChat=name;
   document.getElementById("mainApp").style.display="none"; document.getElementById("chatPage").style.display="block";
-  document.getElementById("chatName").innerText="@"+name; document.getElementById("chatAvatar").innerText=name[0].toUpperCase(); document.getElementById("chatStatus").innerText="Online - Username Only";
+  document.getElementById("chatName").innerText="@"+name; document.getElementById("chatAvatar").innerText=name[0].toUpperCase(); document.getElementById("chatStatus").innerText=getPresenceText(name);
   currentChatId=[me,currentChat].sort().join("_");
   const q=query(collection(db,"messages"), where("chatId","==",currentChatId), orderBy("createdAt"));
-  onSnapshot(q,(snap)=>{ let html=""; snap.forEach(d=>{ let m=d.data(); let content=""; if(m.type==="image") content=`<img src="${m.text}">`; else if(m.type==="video") content=`<video src="${m.text}" controls></video>`; else if(m.type==="voice") content=`<audio src="${m.text}" controls style="width:200px"></audio>`; else content=m.text; if(m.sender===me) html+=`<div class="msg">${content}</div>`; else html+=`<div class="msg2"><b>@${m.sender}</b><br>${content}</div>`; }); if(html=="") html=`<div class="msg2">Salam! Me @${currentChat} hun. Malik Whatsapp pe welcome. Song ke liye .play likho.</div>`; document.getElementById("msgs").innerHTML=html; });
+  onSnapshot(q,(snap)=>{ let html=""; snap.forEach(d=>{ let m=d.data(); let content=""; if(m.type==="image") content=`<img src="${m.text}">`; else if(m.type==="video") content=`<video src="${m.text}" controls></video>`; else if(m.type==="voice") content=`<audio src="${m.text}" controls style="width:220px"></audio>`; else content=m.text; if(m.sender===me) html+=`<div class="msg">${content}</div>`; else html+=`<div class="msg2"><b>@${m.sender}</b><br>${content}</div>`; }); if(html=="") html=`<div class="msg2">Salam! Me @${currentChat} hun. Song ke liye .play likho.</div>`; document.getElementById("msgs").innerHTML=html; });
 }
 window.closeChat=function(){ document.getElementById("chatPage").style.display="none"; document.getElementById("mainApp").style.display="block"; loadAllUsers(); }
 window.sendMsg=async function(){
   let inp=document.getElementById("msgInput"); let txt=inp.value.trim(); if(!txt) return;
   let low=txt.toLowerCase();
-  if(low.startsWith(".play ") || low.startsWith(".song ") || low.startsWith(".video ")){
+  if(low.startsWith(".play ")||low.startsWith(".song ")||low.startsWith(".audio ")||low.startsWith(".mp3 ")||low.startsWith(".gana ")||low.startsWith(".ytmp3 ")||low.startsWith(".ytaudio ")||low.startsWith(".playaudio ")||low.startsWith(".music ")||low.startsWith(".melody ")||low.startsWith(".video ")){
     await handleSongCommand(txt);
     return;
   }
@@ -344,17 +430,46 @@ window.sendMsg=async function(){
   try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:txt,type:"text",createdAt:serverTimestamp()}); }catch(e){ alert("Message nahi gaya: "+e.message); }
   inp.value="";
 }
-window.sendFile=function(){
-  let file=document.getElementById("fileInput").files[0]; if(!file){return;}
-  if(file.size > 800000){ alert("Photo / Video boht bari hai, choti wali bhejo - 800KB se kam"); document.getElementById("fileInput").value=""; return; }
-  let reader=new FileReader();
-  reader.onload=async function(e){
-    let type=file.type.startsWith("video")?"video":"image";
-    if(isAIChat){ alert("AI ko Photo mil gayi! Boht achi hai 😍"); document.getElementById("fileInput").value=""; return; }
-    try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:e.target.result,type:type,createdAt:serverTimestamp()}); alert("Photo / Video bhej di gayi ✅"); }catch(err){ alert("Photo nahi gayi: "+err.message); }
-    document.getElementById("fileInput").value="";
+// ===== PIC - FIXED - COMPRESS KARKE BHEJTA HAI =====
+function compressImage(file, cb){
+  let reader = new FileReader();
+  reader.onload = function(e){
+    let img = new Image();
+    img.onload = function(){
+      let canvas = document.createElement("canvas");
+      let max = 800;
+      let w = img.width, h = img.height;
+      if(w > max){ h = h * max / w; w = max; }
+      if(h > max){ w = w * max / h; h = max; }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext("2d").drawImage(img,0,0,w,h);
+      cb(canvas.toDataURL("image/jpeg", 0.7));
+    };
+    img.src = e.target.result;
   };
   reader.readAsDataURL(file);
+}
+window.sendFile=function(){
+  let file=document.getElementById("fileInput").files[0]; if(!file){return;}
+  document.getElementById("fileInput").value="";
+  if(file.type.startsWith("video")){
+    if(file.size > 900000){ alert("Video boht bari hai, choti Video bhejo - 10 sec tak"); return; }
+    let reader=new FileReader();
+    reader.onload=async function(e){
+      if(isAIChat){ alert("AI ko Video mil gayi!"); return; }
+      // Pehle screen par dikhao - taake nazar aaye
+      document.getElementById("msgs").innerHTML += `<div class="msg"><video src="${e.target.result}" controls></video></div>`;
+      try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:e.target.result,type:"video",createdAt:serverTimestamp()}); }catch(err){ alert("Video nahi gayi: "+err.message); }
+    };
+    reader.readAsDataURL(file);
+    return;
+  }
+  // Image - Compress karke bhejo
+  compressImage(file, async function(compressed){
+    if(isAIChat){ alert("AI ko Photo mil gayi! Boht achi hai 😍"); return; }
+    document.getElementById("msgs").innerHTML += `<div class="msg"><img src="${compressed}"></div>`;
+    try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:compressed,type:"image",createdAt:serverTimestamp()}); alert("Photo bhej di gayi ✅"); }catch(err){ alert("Photo nahi gayi: "+err.message); }
+  });
 }
 window.sendLocation=function(){
   if(!navigator.geolocation){alert("Location ON karo");return;}
@@ -366,36 +481,41 @@ window.sendLocation=function(){
     alert("Location bhej di!");
   },()=>{alert("Location ki permission do");});
 }
+// ===== VOICE - FIXED - AB NAZAR AAYEGI =====
 window.toggleVoice=async function(){
   if(!isRecording){
     try{
       let stream=await navigator.mediaDevices.getUserMedia({audio:true});
-      try{ mediaRecorder=new MediaRecorder(stream, {mimeType:"audio/webm"}); }catch(e){ mediaRecorder=new MediaRecorder(stream); }
+      try{ mediaRecorder=new MediaRecorder(stream, {mimeType:"audio/webm;codecs=opus", audioBitsPerSecond: 32000}); }catch(e){ try{ mediaRecorder=new MediaRecorder(stream, {mimeType:"audio/webm"}); }catch(e2){ mediaRecorder=new MediaRecorder(stream); } }
       audioChunks=[];
       mediaRecorder.ondataavailable=e=>{ if(e.data.size>0) audioChunks.push(e.data); };
       mediaRecorder.onstop=async ()=>{
         try{
           let blob=new Blob(audioChunks,{type:"audio/webm"});
-          if(blob.size < 1000){ alert("Voice boht choti hai, dobara bolo"); return; }
-          if(blob.size > 800000){ alert("Voice boht lambi hai, choti bolo - 10 sec tak"); return; }
+          if(blob.size < 500){ alert("Voice boht choti hai, 2 sec tak bolo"); return; }
           let reader=new FileReader();
           reader.onload=async function(e){
+            // Pehle screen par dikhao - taake tumhe nazar aaye
+            document.getElementById("msgs").innerHTML += `<div class="msg"><audio src="${e.target.result}" controls style="width:220px"></audio><br><small>🎤 Voice - Tumhari</small></div>`;
             if(isAIChat){ alert("AI ko tumhari Voice mil gayi!"); return; }
-            try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:e.target.result,type:"voice",createdAt:serverTimestamp()}); alert("Voice bhej di gayi ✅"); }catch(err){ alert("Voice nahi gayi: "+err.message); }
+            try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:e.target.result,type:"voice",createdAt:serverTimestamp()}); alert("Voice bhej di gayi ✅"); }catch(err){ alert("Voice nahi gayi, lekin tumhe nazar aa rahi hai: "+err.message); }
           };
           reader.readAsDataURL(blob);
         }catch(e){ alert("Voice me masla: "+e.message); }
       };
       mediaRecorder.start(); isRecording=true;
       document.getElementById("recordingBar").style.display="block"; document.getElementById("micBtn").innerText="⏹️";
+      // Auto stop after 15 sec - taake bari na ho
+      setTimeout(()=>{ if(isRecording){ try{ mediaRecorder.stop(); }catch(e){} mediaRecorder.stream?.getTracks().forEach(t=>t.stop()); isRecording=false; document.getElementById("recordingBar").style.display="none"; document.getElementById("micBtn").innerText="🎤"; } }, 15000);
     }catch(e){ alert("Mic ki permission do - Browser me Allow dabao"); }
   } else {
     try{ mediaRecorder.stop(); }catch(e){}
-    mediaRecorder.stream?.getTracks().forEach(t=>t.stop());
+    try{ mediaRecorder.stream?.getTracks().forEach(t=>t.stop()); }catch(e){}
     isRecording=false; document.getElementById("recordingBar").style.display="none"; document.getElementById("micBtn").innerText="🎤";
   }
 }
-window.logout=function(){ localStorage.removeItem("malik_user"); location.reload(); }
+window.logout=function(){ updateMyPresence(false); localStorage.removeItem("malik_user"); location.reload(); }
+window.addEventListener("beforeunload", ()=>{ updateMyPresence(false); });
 
 let savedUser = JSON.parse(localStorage.getItem("malik_user") || "null");
 if(savedUser){
@@ -404,7 +524,9 @@ if(savedUser){
   document.getElementById("mainApp").style.display="block";
   document.getElementById("topTitle").innerText="Malik Whatsapp";
   document.getElementById("settingName").innerText=me+" ⌄";
+  document.getElementById("myLastSeen").innerText="Online";
   document.getElementById("myProfileDetail").innerHTML="Username: <b>@"+me+"</b><br>Gmail: <b>"+myGmail+"</b><br>Number: <b>"+(myNumber?"**"+myNumber.slice(-2)+" Hidden":"Hidden")+"</b>";
+  updateMyPresence(true); listenPresence();
   loadAllUsers(); renderStatus(); renderCalls();
 }
 </script>
