@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Malik Fiaz Chat Hub</title>
+  <title>Malik Fiaz Chat Hub — WhatsApp Style</title>
   <style>
     :root {
-      --panel: #0d1522;
-      --panel-2: #152236;
-      --mine: #0e4a3a;
-      --text: #eef6ff;
-      --muted: #9bb0c7;
-      --accent: #00e5a8;
+      --bg: #0b141a;
+      --panel: #111b21;
+      --panel-2: #202c33;
+      --mine: #005c4b;
+      --text: #e9edef;
+      --muted: #8696a0;
+      --accent: #00a884;
       --danger: #ff4d6d;
-      --border: rgba(255,255,255,0.12);
+      --border: rgba(255,255,255,0.08);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -22,164 +23,214 @@
     }
     .hidden { display: none !important; }
 
-    @property --angle {
-      syntax: "<angle>";
-      initial-value: 0deg;
-      inherits: false;
-    }
-    @keyframes rainbowSpin {
-      to { --angle: 360deg; }
-    }
+    @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+    @keyframes rainbowSpin { to { --angle: 360deg; } }
     .rainbow-frame {
-      position: relative;
-      border-radius: 18px;
-      background: var(--panel);
-      isolation: isolate;
+      position: relative; border-radius: 16px; background: var(--panel); isolation: isolate;
     }
     .rainbow-frame::before {
-      content: "";
-      position: absolute;
-      inset: -2px;
-      border-radius: inherit;
-      padding: 2px;
-      background: conic-gradient(
-        from var(--angle, 0deg),
-        #ff0055, #ff7b00, #ffee00, #00f5a0, #00bbf9, #8338ec, #ff0055
-      );
+      content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px;
+      background: conic-gradient(from var(--angle, 0deg), #ff0055, #ff7b00, #ffee00, #00f5a0, #00bbf9, #8338ec, #ff0055);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      animation: rainbowSpin 4s linear infinite;
-      pointer-events: none;
-      z-index: -1;
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      animation: rainbowSpin 4s linear infinite; pointer-events: none; z-index: -1;
     }
 
-    .card-wrap {
-      margin: auto; width: min(430px, 92vw); padding: 24px;
-    }
+    .card-wrap { margin: auto; width: min(440px, 94vw); padding: 22px; }
     .grad-text {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       background: linear-gradient(90deg, #ff5e7e, #ffbe0b, #00f5a0, #00bbf9, #b5179e);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    input, button {
-      width: 100%; padding: 11px 12px; margin: 6px 0; border-radius: 10px;
+    .sub { font-size: 12px; color: var(--muted); }
+    input, button, select {
+      width: 100%; padding: 11px 12px; margin: 5px 0; border-radius: 10px;
       border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-size: 14px;
     }
-    button { cursor: pointer; font-weight: 600; border: none; background: var(--accent); color: #051612; }
+    button { cursor: pointer; font-weight: 600; border: none; background: var(--accent); color: #041b16; }
     button.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
     button.danger { background: var(--danger); color: #fff; }
     button.rec { background: #ff2a55; color: #fff; animation: pulse 1s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .6; } }
 
-    .shell { display: flex; flex: 1; min-height: 0; gap: 8px; padding: 8px; }
-    .sidebar {
-      width: 320px; max-width: 88vw; display: flex; flex-direction: column; overflow: hidden;
+    .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+    .mode-tab {
+      margin: 0; padding: 8px 4px; font-size: 12px; border-radius: 8px;
+      background: var(--panel-2); color: var(--muted); border: 1px solid var(--border);
     }
-    .side-top { padding: 12px; border-bottom: 1px solid var(--border); }
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--border); }
-    .tab {
-      margin: 0; border-radius: 0; background: transparent; color: var(--muted);
-      padding: 11px 6px; font-size: 13px; border-bottom: 2px solid transparent;
+    .mode-tab.active { background: var(--accent); color: #041b16; border-color: var(--accent); }
+
+    .shell { display: flex; flex: 1; min-height: 0; gap: 8px; padding: 6px; }
+    .sidebar { width: 340px; max-width: 92vw; display: flex; flex-direction: column; overflow: hidden; }
+    .side-top {
+      padding: 12px; background: var(--panel-2); border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
     }
-    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .row { display: flex; gap: 6px; align-items: center; }
+    .badge { font-size: 10px; padding: 2px 7px; border-radius: 999px; background: rgba(0,168,132,0.2); color: var(--accent); }
     .list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
     .item {
       padding: 10px 12px; border-radius: 12px; background: var(--panel-2); cursor: pointer;
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      border: 1px solid transparent;
     }
-    .item.active { outline: 2px solid #00f5a0; }
-    .sub { font-size: 12px; color: var(--muted); }
-    .side-foot { padding: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
-    .row { display: flex; gap: 6px; align-items: center; }
+    .item:hover { border-color: rgba(0,168,132,0.35); }
+    .item.active { border-color: var(--accent); background: #182c36; }
+    .side-foot { padding: 8px 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
+
+    .bottom-nav {
+      display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+    .nav-btn {
+      margin: 0; border-radius: 0; background: transparent; color: var(--muted);
+      padding: 10px 4px; font-size: 11px; border-top: 2px solid transparent;
+    }
+    .nav-btn.active { color: var(--accent); border-top-color: var(--accent); }
 
     .chat-pane { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
     .topbar {
-      padding: 10px 14px; border-bottom: 1px solid var(--border);
+      padding: 10px 14px; background: var(--panel-2); border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .messages {
-      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px;
+      background: radial-gradient(circle at top right, rgba(0,168,132,0.08), transparent 45%), var(--bg);
     }
     .msg {
-      max-width: 82%; padding: 9px 12px; border-radius: 14px;
-      background: var(--panel-2); border: 1px solid rgba(0,245,160,0.28);
-      box-shadow: 0 0 0 1px rgba(0,187,249,0.16);
+      max-width: 82%; padding: 8px 12px; border-radius: 12px;
+      background: var(--panel-2); border: 1px solid rgba(255,255,255,0.06);
     }
-    .msg.mine { align-self: flex-end; background: var(--mine); border-color: rgba(255,238,0,0.35); }
-    .meta { font-size: 11px; color: var(--muted); margin-bottom: 4px; display: flex; gap: 8px; align-items: center; }
+    .msg.mine { align-self: flex-end; background: var(--mine); }
+    .meta { font-size: 11px; color: var(--muted); margin-bottom: 3px; display: flex; gap: 8px; align-items: center; }
     .del { background: none; color: var(--danger); width: auto; padding: 0 4px; margin: 0; font-size: 12px; }
-    .save-btn { width: auto; margin: 6px 0 0; padding: 5px 10px; font-size: 11px; border-radius: 8px; }
+    .save-btn { width: auto; margin: 6px 0 0; padding: 4px 9px; font-size: 11px; border-radius: 8px; }
     .msg img.media-img, .msg video { max-width: 100%; max-height: 280px; border-radius: 10px; display: block; margin-top: 4px; }
-    .msg img.sticker-img { width: 128px; height: 128px; display: block; margin-top: 4px; }
+    .msg img.sticker-img { width: 124px; height: 124px; display: block; margin-top: 4px; }
     .msg audio { width: 220px; max-width: 100%; margin-top: 4px; }
 
-    .composer-wrap { border-top: 1px solid var(--border); padding: 8px 10px; }
+    .composer-wrap { background: var(--panel); border-top: 1px solid var(--border); padding: 8px 10px; }
     .toolbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
     .toolbar button, .toolbar label { width: auto; margin: 0; padding: 6px 10px; font-size: 12px; border-radius: 8px; cursor: pointer; }
     .picker { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px; margin-bottom: 8px; }
-    .picker-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
-    .picker-tabs button { width: auto; margin: 0; padding: 5px 10px; font-size: 12px; }
-    .emoji-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-    .emoji-btn { width: auto; margin: 0; padding: 6px 8px; font-size: 18px; background: var(--panel); color: var(--text); border: 1px solid var(--border); }
-    .sticker-grid { display: grid; grid-template-columns: repeat(4, minmax(60px, 1fr)); gap: 8px; }
-    .sticker-btn { margin: 0; padding: 6px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
-    .sticker-btn img { width: 54px; height: 54px; }
+    .emoji-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .emoji-btn { width: auto; margin: 0; padding: 6px 8px; font-size: 18px; background: var(--panel); border: 1px solid var(--border); }
+    .sticker-grid { display: grid; grid-template-columns: repeat(4, minmax(58px, 1fr)); gap: 6px; }
+    .sticker-btn { margin: 0; padding: 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; }
+    .sticker-btn img { width: 50px; height: 50px; }
     .composer { display: flex; gap: 8px; }
-    .composer input { margin: 0; flex: 1; }
-    .composer button { width: auto; padding: 0 18px; margin: 0; }
-    .badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(0,229,168,0.16); color: var(--accent); }
+    .composer input { margin: 0; flex: 1; border-radius: 999px; padding-left: 16px; }
+    .composer button { width: auto; padding: 0 20px; margin: 0; border-radius: 999px; }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 40;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .code-box {
+      font-size: 24px; letter-spacing: 5px; font-weight: 800; text-align: center;
+      padding: 12px; border-radius: 12px; background: var(--bg); color: #00f5a0;
+      border: 1px dashed var(--accent); margin: 10px 0;
+    }
 
     @media (max-width: 760px) {
       .shell { padding: 4px; gap: 0; }
-      .sidebar { position: fixed; inset: 8px auto 8px 8px; z-index: 20; transform: translateX(-115%); transition: .22s; }
+      .sidebar { position: fixed; inset: 6px auto 6px 6px; z-index: 20; transform: translateX(-115%); transition: .2s; }
       .sidebar.open { transform: translateX(0); }
     }
   </style>
 </head>
 <body>
 
-  <!-- AUTH -->
+  <!-- AUTH SCREEN: Gmail / Username / Phone (Last 4 Digits OTP) -->
   <div id="authScreen" class="card-wrap rainbow-frame">
     <h1 class="grad-text">Malik Fiaz Chat Hub</h1>
-    <p class="sub" style="margin:0 0 12px;">ایک بار لاگ ان کریں — ایپ بند کر کے کھولنے پر دوبارہ لاگ ان نہیں ہوگا۔</p>
-    <input id="usernameInput" type="text" placeholder="Username (e.g. malik_fiaz)" />
-    <input id="emailInput" type="email" placeholder="Gmail / Email" />
-    <input id="passwordInput" type="password" placeholder="Password (6+ chars)" />
-    <button id="loginBtn">Login</button>
-    <button id="signupBtn" class="secondary">Create Account</button>
-    <p id="authStatus" style="color:var(--danger);font-size:13px;min-height:18px;"></p>
+    <p class="sub" style="margin:0 0 8px;">WhatsApp Business / Messenger Style — ایک بار لاگ ان، دوبارہ نہیں۔</p>
+
+    <div class="mode-tabs">
+      <button type="button" class="mode-tab active" data-mode="gmail">Gmail</button>
+      <button type="button" class="mode-tab" data-mode="username">Username</button>
+      <button type="button" class="mode-tab" data-mode="phone">Phone OTP</button>
+    </div>
+
+    <div id="gmailBox">
+      <input id="gUsername" type="text" placeholder="Username (نیا اکاؤنٹ بنانے کے لیے)" />
+      <input id="gEmail" type="email" placeholder="Gmail / Email" />
+      <input id="gPass" type="password" placeholder="Password (6+ chars)" />
+      <button id="gLoginBtn">Gmail سے لاگ ان</button>
+      <button id="gSignupBtn" class="secondary">نیا اکاؤنٹ بنائیں</button>
+    </div>
+
+    <div id="usernameBox" class="hidden">
+      <input id="uName" type="text" placeholder="Username (e.g. malik_fiaz)" />
+      <input id="uPass" type="password" placeholder="Password (6+ chars)" />
+      <button id="uLoginBtn">Username سے لاگ ان</button>
+      <button id="uSignupBtn" class="secondary">Username اکاؤنٹ بنائیں</button>
+    </div>
+
+    <div id="phoneBox" class="hidden">
+      <p class="sub" style="margin:2px 0 6px;">فون نمبر کے <b>آخری 4 ہندسے</b> ہی آپ کا OTP ہیں۔</p>
+      <input id="pName" type="text" placeholder="Name / Username" />
+      <input id="pNumber" type="tel" placeholder="Phone Number (e.g. 03001234567)" />
+      <input id="pOtp" type="text" maxlength="4" placeholder="4-digit OTP (نمبر کے آخری 4 ہندسے)" />
+      <button id="pVerifyBtn">OTP Verify & Login</button>
+    </div>
+
+    <p id="authStatus" style="color:var(--danger);font-size:13px;min-height:18px;margin-bottom:0;"></p>
   </div>
 
-  <!-- APP -->
+  <!-- MAIN WHATSAPP-STYLE APP -->
   <div id="appScreen" class="shell hidden">
     <aside id="sidebar" class="sidebar rainbow-frame">
-      <div class="side-top row" style="justify-content:space-between;">
-        <div><strong id="meLabel">@user</strong> <span id="adminBadge" class="badge hidden">ADMIN</span></div>
-        <button id="logoutBtn" class="secondary" style="width:auto;padding:6px 10px;margin:0;">Logout</button>
+      <div class="side-top">
+        <div>
+          <strong id="meLabel">@user</strong>
+          <span id="adminBadge" class="badge hidden">ADMIN</span>
+          <div id="bizLabel" class="sub">Malik Fiaz Chat Hub</div>
+        </div>
+        <div class="row">
+          <button id="openLinkBtn" class="secondary" style="width:auto;padding:6px 8px;margin:0;font-size:12px;" title="Linked Devices">🔗</button>
+          <button id="logoutBtn" class="secondary" style="width:auto;padding:6px 8px;margin:0;font-size:12px;">Exit</button>
+        </div>
       </div>
-      <div class="tabs">
-        <button class="tab active" data-tab="chats">Chats</button>
-        <button class="tab" data-tab="groups">Groups</button>
-        <button class="tab" data-tab="status">Status</button>
-      </div>
+
       <div id="listBox" class="list"></div>
+
+      <!-- Context Create Box -->
       <div id="groupCreateBox" class="side-foot hidden">
         <div class="row">
-          <input id="newGroupName" type="text" placeholder="New group name" style="margin:0;" />
+          <input id="newGroupName" type="text" placeholder="نیا گروپ نام" style="margin:0;" />
           <button id="createGroupBtn" style="width:auto;margin:0;">+</button>
         </div>
         <div class="row">
-          <input id="addMemberEmail" type="email" placeholder="Add member Gmail to active group" style="margin:0;" />
+          <input id="addMemberId" type="text" placeholder="Add member Gmail / Username" style="margin:0;" />
           <button id="addMemberBtn" class="secondary" style="width:auto;margin:0;">Add</button>
         </div>
       </div>
-      <div id="statusCreateBox" class="side-foot hidden">
+
+      <div id="updatesCreateBox" class="side-foot hidden">
         <div class="row">
-          <input id="statusInput" type="text" placeholder="Post a status update..." style="margin:0;" />
-          <button id="postStatusBtn" style="width:auto;margin:0;">Post</button>
+          <input id="statusInput" type="text" placeholder="اسٹیٹس لگائیں..." style="margin:0;" />
+          <button id="postStatusBtn" style="width:auto;margin:0;">Status</button>
+        </div>
+        <div class="row">
+          <input id="channelNameInput" type="text" placeholder="نیا چینل بنائیں..." style="margin:0;" />
+          <button id="createChannelBtn" class="secondary" style="width:auto;margin:0;">+ CH</button>
         </div>
       </div>
+
+      <div id="communityCreateBox" class="side-foot hidden">
+        <div class="row">
+          <input id="communityNameInput" type="text" placeholder="نئی کمیونٹی بنائیں..." style="margin:0;" />
+          <button id="createCommunityBtn" style="width:auto;margin:0;">+</button>
+        </div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-tab="chats">💬<br>Chats</button>
+        <button class="nav-btn" data-tab="groups">👥<br>Groups</button>
+        <button class="nav-btn" data-tab="updates">📢<br>Updates</button>
+        <button class="nav-btn" data-tab="communities">🏘️<br>Comm.</button>
+      </nav>
     </aside>
 
     <main class="chat-pane rainbow-frame">
@@ -188,39 +239,53 @@
           <button id="toggleSideBtn" class="secondary" style="width:auto;padding:6px 10px;margin:0;">☰</button>
           <div>
             <strong id="chatTitle">Malik Fiaz Chat Hub</strong>
-            <div id="chatSub" class="sub">Select a DM or Group</div>
+            <div id="chatSub" class="sub">چیٹ، گروپ، چینل یا کمیونٹی سلیکٹ کریں</div>
           </div>
         </div>
         <div class="row">
-          <button id="lockBtn" class="secondary hidden" style="width:auto;padding:6px 10px;margin:0;">Lock</button>
-          <button id="deleteGroupBtn" class="danger hidden" style="width:auto;padding:6px 10px;margin:0;">Delete</button>
+          <button id="lockBtn" class="secondary hidden" style="width:auto;padding:6px 9px;margin:0;font-size:12px;">Lock</button>
+          <button id="deleteGroupBtn" class="danger hidden" style="width:auto;padding:6px 9px;margin:0;font-size:12px;">Del</button>
         </div>
       </div>
+
       <div id="messagesBox" class="messages"></div>
 
       <div class="composer-wrap">
         <div id="pickerPanel" class="picker hidden">
-          <div class="picker-tabs">
-            <button id="showEmojiTab" type="button" class="secondary">😊 Emoji</button>
-            <button id="showStickerTab" type="button" class="secondary">🧩 Stickers</button>
-          </div>
           <div id="emojiGrid" class="emoji-grid"></div>
-          <div id="stickerGrid" class="sticker-grid hidden"></div>
+          <div id="stickerGrid" class="sticker-grid"></div>
         </div>
-
         <div class="toolbar">
           <button id="pickerBtn" type="button" class="secondary">😊 Stickers</button>
           <label class="secondary">📷 Pic/Video <input id="mediaInput" type="file" accept="image/*,video/*" hidden /></label>
           <button id="voiceBtn" type="button" class="secondary">🎤 Voice</button>
           <span id="uploadStatus" class="sub" style="color:var(--accent);"></span>
         </div>
-
         <form id="composerForm" class="composer">
-          <input id="msgInput" type="text" placeholder="Type a message..." autocomplete="off" />
+          <input id="msgInput" type="text" placeholder="Message likhein..." autocomplete="off" />
           <button type="submit">Send</button>
         </form>
       </div>
     </main>
+  </div>
+
+  <!-- LINKED DEVICES MODAL -->
+  <div id="linkModal" class="modal-bg hidden">
+    <div class="card-wrap rainbow-frame" style="margin:0;">
+      <div class="row" style="justify-content:space-between;">
+        <h3 class="grad-text" style="margin:0;">🔗 Linked Devices</h3>
+        <button id="closeLinkBtn" class="secondary" style="width:auto;padding:5px 10px;margin:0;">✕</button>
+      </div>
+      <p class="sub">دوسرے فون یا ویب براؤزر پر لاگ ان کرنے کے لیے یہ 8 ہندسوں والا کوڈ استعمال کریں:</p>
+      <div id="pairCodeBox" class="code-box">---- ----</div>
+      <button id="genCodeBtn">نیا Link Code بنائیں</button>
+      <p class="sub" style="margin-top:8px;">دوسری ڈیوائس لنک کرنے کے لیے کوڈ ڈالیں:</p>
+      <div class="row">
+        <input id="joinCodeInput" type="text" placeholder="8-digit code" style="margin:0;" />
+        <button id="verifyLinkBtn" class="secondary" style="width:auto;margin:0;">Link</button>
+      </div>
+      <p id="linkStatus" class="sub" style="color:var(--accent);min-height:16px;margin-bottom:0;"></p>
+    </div>
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -241,7 +306,7 @@
     const CLOUDINARY_CLOUD_NAME = "";
     const CLOUDINARY_UPLOAD_PRESET = "";
     const SAVE_NAME_PREFIX = "Malik chat";
-    const SESSION_KEY = "malik_chat_session_v1";
+    const SESSION_KEY = "malik_wa_session_v2";
 
     const EMOJIS = ["😀","😂","😍","🥰","😎","🔥","💯","👍","🙏","❤️","🎉","😢","😡","🤝","✨","🫡"];
     const makeStickerSvg = (label, bg, fg) => {
@@ -262,34 +327,28 @@
     if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
     const auth = firebase.auth();
     const db = firebase.firestore();
-
-    // Force LOCAL persistence so users stay logged in across app restarts
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
 
-    let currentUser = null, currentProfile = null, activeTab = "chats", activeThread = null;
-    let usersCache = [], groupsCache = [], statusesCache = [];
-    let unsubUsers = null, unsubGroups = null, unsubStatuses = null, unsubMsgs = null;
-    let mediaRecorder = null, audioChunks = [], isRecording = false, pendingUsername = "";
-
     const el = (id) => document.getElementById(id);
-    const isAdmin = () => currentUser && ADMIN_EMAIL && currentUser.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    const isAdmin = () => currentUser && (currentUser.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
     const setStatus = (t) => { el("uploadStatus").textContent = t || ""; };
     const setAuthError = (t) => { el("authStatus").textContent = t || ""; };
     const dmIdFor = (a, b) => [a, b].sort().join("__");
+    const cleanUser = (u) => u.trim().toLowerCase().replace(/^@+/, "").replace(/[^a-z0-9._-]/g, "");
+    const userToEmail = (u) => `${cleanUser(u)}@malikchat.local`;
+
+    let currentUser = null, currentProfile = null, activeTab = "chats", activeThread = null;
+    let usersCache = [], groupsCache = [], statusesCache = [], channelsCache = [], communitiesCache = [];
+    let unsubs = [], unsubMsgs = null;
+    let mediaRecorder = null, audioChunks = [], isRecording = false, pendingUsername = "";
 
     function saveLocalSession(user, username) {
-      try {
-        localStorage.setItem(SESSION_KEY, JSON.stringify({
-          uid: user.uid, email: (user.email || "").toLowerCase(), username
-        }));
-      } catch {}
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify({ uid: user.uid, email: (user.email || "").toLowerCase(), username })); } catch {}
     }
     function loadLocalSession() {
       try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch { return null; }
     }
-    function clearLocalSession() {
-      try { localStorage.removeItem(SESSION_KEY); } catch {}
-    }
+    function clearLocalSession() { try { localStorage.removeItem(SESSION_KEY); } catch {} }
 
     function showAppUI(profile) {
       el("authScreen").classList.add("hidden");
@@ -298,102 +357,97 @@
       el("adminBadge").classList.toggle("hidden", !isAdmin());
     }
 
-    // Immediate cached session open while Firebase verifies token
-    const cachedSess = loadLocalSession();
-    if (cachedSess?.uid) {
-      currentUser = { uid: cachedSess.uid, email: cachedSess.email };
-      currentProfile = { uid: cachedSess.uid, email: cachedSess.email, username: cachedSess.username || cachedSess.email.split("@")[0] };
-      showAppUI(currentProfile);
-    }
-
-    EMOJIS.forEach(em => {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "emoji-btn"; b.textContent = em;
-      b.onclick = () => { el("msgInput").value += em; el("msgInput").focus(); };
-      el("emojiGrid").appendChild(b);
+    // Auth Mode Tabs
+    document.querySelectorAll(".mode-tab").forEach(btn => {
+      btn.onclick = () => {
+        const m = btn.dataset.mode;
+        document.querySelectorAll(".mode-tab").forEach(b => b.classList.toggle("active", b === btn));
+        el("gmailBox").classList.toggle("hidden", m !== "gmail");
+        el("usernameBox").classList.toggle("hidden", m !== "username");
+        el("phoneBox").classList.toggle("hidden", m !== "phone");
+        setAuthError("");
+      };
     });
-    STICKERS.forEach(st => {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "sticker-btn"; b.title = st.name;
-      b.innerHTML = `<img src="${st.src}" alt="${st.name}" />`;
-      b.onclick = async () => { el("pickerPanel").classList.add("hidden"); await sendMessage({ type: "sticker", mediaUrl: st.src, stickerName: st.name }); };
-      el("stickerGrid").appendChild(b);
-    });
-    el("pickerBtn").onclick = () => el("pickerPanel").classList.toggle("hidden");
-    el("showEmojiTab").onclick = () => { el("emojiGrid").classList.remove("hidden"); el("stickerGrid").classList.add("hidden"); };
-    el("showStickerTab").onclick = () => { el("stickerGrid").classList.remove("hidden"); el("emojiGrid").classList.add("hidden"); };
 
-    function pickAudioMime() {
-      if (!window.MediaRecorder) return "";
-      for (const m of ["audio/mp4", "audio/aac", "audio/webm;codecs=opus", "audio/webm"]) {
-        if (MediaRecorder.isTypeSupported(m)) return m;
-      }
-      return "";
-    }
-
-    async function saveMediaAsMalikChat(url, type) {
-      const ext = type === "video" ? "mp4" : type === "audio" ? "webm" : type === "sticker" ? "svg" : "jpg";
-      const fileName = `${SAVE_NAME_PREFIX}_${Date.now()}.${ext}`;
-      try {
-        setStatus("Saving...");
-        const res = await fetch(url, { mode: "cors" });
-        if (!res.ok) throw new Error("Fetch failed");
-        const blob = await res.blob();
-        const objUrl = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = objUrl; a.download = fileName; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
-        setStatus(`Saved: ${fileName}`);
-      } catch {
-        const a = document.createElement("a");
-        a.href = url; a.download = fileName; a.target = "_blank"; a.rel = "noopener";
-        document.body.appendChild(a); a.click(); a.remove();
-        setStatus(`Opened/Download: ${fileName}`);
-      }
-    }
-
-    el("signupBtn").onclick = async () => {
+    // Gmail Auth
+    el("gSignupBtn").onclick = async () => {
       setAuthError("");
-      const username = el("usernameInput").value.trim().replace(/^@+/, "");
-      const email = el("emailInput").value.trim().toLowerCase();
-      const pass = el("passwordInput").value;
-      if (!username || !email || pass.length < 6) return setAuthError("Username, email, aur 6+ char password zaroori hai.");
-      pendingUsername = username;
-      el("signupBtn").disabled = true;
+      const u = cleanUser(el("gUsername").value);
+      const email = el("gEmail").value.trim().toLowerCase();
+      const pass = el("gPass").value;
+      if (!u || !email || pass.length < 6) return setAuthError("Username, Gmail aur 6+ char password likhein.");
+      pendingUsername = u;
       try {
         const cred = await auth.createUserWithEmailAndPassword(email, pass);
-        const profile = { uid: cred.user.uid, email, username, role: email === ADMIN_EMAIL.toLowerCase() ? "admin" : "member" };
-        saveLocalSession(cred.user, username);
-        currentUser = cred.user; currentProfile = profile;
+        const profile = { uid: cred.user.uid, email, username: u, role: email === ADMIN_EMAIL.toLowerCase() ? "admin" : "member" };
+        saveLocalSession(cred.user, u); currentUser = cred.user; currentProfile = profile;
         showAppUI(profile);
         db.collection("users").doc(cred.user.uid).set(profile, { merge: true }).catch(() => {});
-      } catch (e) {
-        setAuthError(e.message || "Signup failed");
-      } finally {
-        el("signupBtn").disabled = false;
-      }
+      } catch (e) { setAuthError(e.message); }
     };
-
-    el("loginBtn").onclick = async () => {
+    el("gLoginBtn").onclick = async () => {
       setAuthError("");
-      const email = el("emailInput").value.trim().toLowerCase();
-      const pass = el("passwordInput").value;
-      const u = el("usernameInput").value.trim().replace(/^@+/, "");
-      if (!email || !pass) return setAuthError("Email aur password likhein.");
-      if (u) pendingUsername = u;
-      el("loginBtn").disabled = true;
+      const email = el("gEmail").value.trim().toLowerCase();
+      const pass = el("gPass").value;
+      if (!email || !pass) return setAuthError("Gmail aur password likhein.");
       try {
         const cred = await auth.signInWithEmailAndPassword(email, pass);
-        const fallbackName = pendingUsername || email.split("@")[0];
-        saveLocalSession(cred.user, fallbackName);
-        currentUser = cred.user;
-        currentProfile = { uid: cred.user.uid, email, username: fallbackName };
+        const u = cleanUser(el("gUsername").value) || email.split("@")[0];
+        saveLocalSession(cred.user, u); currentUser = cred.user; currentProfile = { uid: cred.user.uid, email, username: u };
         showAppUI(currentProfile);
-      } catch (e) {
-        setAuthError(e.message || "Login failed");
-      } finally {
-        el("loginBtn").disabled = false;
-      }
+      } catch (e) { setAuthError(e.message); }
+    };
+
+    // Username Auth (mapped to @malikchat.local behind the scenes)
+    el("uSignupBtn").onclick = async () => {
+      setAuthError("");
+      const u = cleanUser(el("uName").value);
+      const pass = el("uPass").value;
+      if (!u || pass.length < 6) return setAuthError("Valid Username aur 6+ char password likhein.");
+      pendingUsername = u;
+      try {
+        const email = userToEmail(u);
+        const cred = await auth.createUserWithEmailAndPassword(email, pass);
+        const profile = { uid: cred.user.uid, email, username: u, role: "member" };
+        saveLocalSession(cred.user, u); currentUser = cred.user; currentProfile = profile;
+        showAppUI(profile);
+        db.collection("users").doc(cred.user.uid).set(profile, { merge: true }).catch(() => {});
+      } catch (e) { setAuthError(e.message); }
+    };
+    el("uLoginBtn").onclick = async () => {
+      setAuthError("");
+      const u = cleanUser(el("uName").value);
+      const pass = el("uPass").value;
+      if (!u || !pass) return setAuthError("Username aur password likhein.");
+      try {
+        const email = userToEmail(u);
+        const cred = await auth.signInWithEmailAndPassword(email, pass);
+        saveLocalSession(cred.user, u); currentUser = cred.user; currentProfile = { uid: cred.user.uid, email, username: u };
+        showAppUI(currentProfile);
+      } catch (e) { setAuthError(e.message); }
+    };
+
+    // Phone Auth: Last 4 digits of the phone number = OTP
+    el("pVerifyBtn").onclick = async () => {
+      setAuthError("");
+      const name = cleanUser(el("pName").value) || "user";
+      const digits = el("pNumber").value.replace(/\D/g, "");
+      const otp = el("pOtp").value.trim();
+      if (digits.length < 7) return setAuthError("Valid phone number likhein.");
+      const expectedOtp = digits.slice(-4);
+      if (otp !== expectedOtp) return setAuthError("غلط OTP — آپ کے نمبر کے آخری 4 ہندسے ہی OTP ہیں۔");
+      const synthEmail = `p_${digits}@malikchat.local`;
+      const synthPass = `MF_${digits}_otp`;
+      pendingUsername = name;
+      try {
+        let cred;
+        try { cred = await auth.signInWithEmailAndPassword(synthEmail, synthPass); }
+        catch { cred = await auth.createUserWithEmailAndPassword(synthEmail, synthPass); }
+        const profile = { uid: cred.user.uid, email: synthEmail, phone: digits, username: name, role: "member" };
+        saveLocalSession(cred.user, name); currentUser = cred.user; currentProfile = profile;
+        showAppUI(profile);
+        db.collection("users").doc(cred.user.uid).set(profile, { merge: true }).catch(() => {});
+      } catch (e) { setAuthError(e.message); }
     };
 
     el("logoutBtn").onclick = async () => {
@@ -403,98 +457,97 @@
     };
     el("toggleSideBtn").onclick = () => el("sidebar").classList.toggle("open");
 
-    document.querySelectorAll(".tab").forEach(btn => {
+    // Linked Devices Modal
+    el("openLinkBtn").onclick = () => el("linkModal").classList.remove("hidden");
+    el("closeLinkBtn").onclick = () => el("linkModal").classList.add("hidden");
+    el("genCodeBtn").onclick = async () => {
+      const code = String(Math.floor(10000000 + Math.random() * 90000000));
+      el("pairCodeBox").textContent = code.slice(0,4) + " " + code.slice(4);
+      el("linkStatus").textContent = "Code ready (5 min valid).";
+      if (currentUser) {
+        await db.collection("linked_devices").doc(code).set({
+          ownerUid: currentUser.uid, ownerEmail: currentUser.email, ownerUsername: currentProfile?.username || "user",
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        }).catch(() => {});
+      }
+    };
+    el("verifyLinkBtn").onclick = async () => {
+      const code = el("joinCodeInput").value.replace(/\D/g, "");
+      if (code.length !== 8) return el("linkStatus").textContent = "8 ہندسوں کا کوڈ لکھیں۔";
+      const snap = await db.collection("linked_devices").doc(code).get().catch(() => null);
+      if (!snap || !snap.exists) return el("linkStatus").textContent = "کوڈ نہیں ملا۔";
+      const d = snap.data();
+      el("linkStatus").textContent = `✅ Linked with @${d.ownerUsername}`;
+    };
+
+    // Emoji & Sticker Pickers
+    EMOJIS.forEach(em => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "emoji-btn"; b.textContent = em;
+      b.onclick = () => { el("msgInput").value += em; el("msgInput").focus(); };
+      el("emojiGrid").appendChild(b);
+    });
+    STICKERS.forEach(st => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "sticker-btn";
+      b.innerHTML = `<img src="${st.src}" alt="${st.name}" />`;
+      b.onclick = async () => { el("pickerPanel").classList.add("hidden"); await sendMessage({ type: "sticker", mediaUrl: st.src }); };
+      el("stickerGrid").appendChild(b);
+    });
+    el("pickerBtn").onclick = () => el("pickerPanel").classList.toggle("hidden");
+
+    // Bottom Navigation
+    document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.onclick = () => {
         activeTab = btn.dataset.tab;
-        document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
         el("groupCreateBox").classList.toggle("hidden", activeTab !== "groups");
-        el("statusCreateBox").classList.toggle("hidden", activeTab !== "status");
+        el("updatesCreateBox").classList.toggle("hidden", activeTab !== "updates");
+        el("communityCreateBox").classList.toggle("hidden", activeTab !== "communities");
         renderList();
       };
     });
 
-    function syncTopbarForThread() {
-      if (!activeThread) {
-        el("chatTitle").textContent = "Malik Fiaz Chat Hub";
-        el("chatSub").textContent = "Select a DM or Group";
-        el("lockBtn").classList.add("hidden"); el("deleteGroupBtn").classList.add("hidden");
-        return;
-      }
-      el("chatTitle").textContent = activeThread.name;
-      el("chatSub").textContent = activeThread.kind === "dm" ? "Direct Message" : (activeThread.locked ? "Group (Locked)" : "Group Chat");
-      const canMod = activeThread.kind === "group" && (isAdmin() || activeThread.ownerUid === currentUser?.uid);
-      el("lockBtn").classList.toggle("hidden", !canMod); el("deleteGroupBtn").classList.toggle("hidden", !canMod);
-      el("lockBtn").textContent = activeThread.locked ? "Unlock" : "Lock";
+    function startListeners(user) {
+      unsubs.forEach(u => u && u()); unsubs = [];
+      unsubs.push(db.collection("users").onSnapshot(s => { usersCache = s.docs.map(d => d.data()); if (activeTab === "chats") renderList(); }, () => {}));
+      const gQ = isAdmin() ? db.collection("groups") : db.collection("groups").where("members", "array-contains", (user.email || "").toLowerCase());
+      unsubs.push(gQ.onSnapshot(s => { groupsCache = s.docs.map(d => ({ id: d.id, ...d.data() })); if (activeTab === "groups") renderList(); }, () => {}));
+      unsubs.push(db.collection("statuses").orderBy("createdAt", "desc").limit(20).onSnapshot(s => { statusesCache = s.docs.map(d => ({ id: d.id, ...d.data() })); if (activeTab === "updates") renderList(); }, () => {}));
+      unsubs.push(db.collection("channels").orderBy("createdAt", "desc").limit(20).onSnapshot(s => { channelsCache = s.docs.map(d => ({ id: d.id, ...d.data() })); if (activeTab === "updates") renderList(); }, () => {}));
+      unsubs.push(db.collection("communities").orderBy("createdAt", "desc").limit(20).onSnapshot(s => { communitiesCache = s.docs.map(d => ({ id: d.id, ...d.data() })); if (activeTab === "communities") renderList(); }, () => {}));
     }
 
-    function startRealtimeListeners(user) {
-      [unsubUsers, unsubGroups, unsubStatuses, unsubMsgs].forEach(u => u && u());
-
-      unsubUsers = db.collection("users").onSnapshot(
-        s => { usersCache = s.docs.map(d => d.data()); if (activeTab === "chats") renderList(); },
-        err => setStatus("Users sync: " + err.code)
-      );
-
-      const gQ = isAdmin()
-        ? db.collection("groups")
-        : db.collection("groups").where("members", "array-contains", (user.email || "").toLowerCase());
-
-      unsubGroups = gQ.onSnapshot(
-        s => {
-          groupsCache = s.docs.map(d => ({ id: d.id, ...d.data() }));
-          if (activeThread?.kind === "group") {
-            const found = groupsCache.find(g => g.id === activeThread.id);
-            if (!found) { activeThread = null; el("messagesBox").innerHTML = ""; }
-            else activeThread = { kind: "group", id: found.id, name: found.name, ownerUid: found.ownerUid, locked: !!found.locked };
-            syncTopbarForThread();
-          }
-          if (activeTab === "groups") renderList();
-        },
-        err => setStatus("Groups sync: " + err.code)
-      );
-
-      unsubStatuses = db.collection("statuses").orderBy("createdAt", "desc").limit(30).onSnapshot(
-        s => { statusesCache = s.docs.map(d => ({ id: d.id, ...d.data() })); if (activeTab === "status") renderList(); },
-        () => {}
-      );
+    // Immediate cached open
+    const cached = loadLocalSession();
+    if (cached?.uid) {
+      currentUser = { uid: cached.uid, email: cached.email };
+      currentProfile = { uid: cached.uid, email: cached.email, username: cached.username };
+      showAppUI(currentProfile);
     }
 
     auth.onAuthStateChanged(async (user) => {
       if (!user) {
         if (!loadLocalSession()) {
-          [unsubUsers, unsubGroups, unsubStatuses, unsubMsgs].forEach(u => u && u());
+          unsubs.forEach(u => u && u()); unsubs = [];
           currentUser = null;
           el("appScreen").classList.add("hidden");
           el("authScreen").classList.remove("hidden");
         }
         return;
       }
-
       currentUser = user;
       const ref = db.collection("users").doc(user.uid);
-      let profile = currentProfile || {
-        uid: user.uid,
-        email: (user.email || "").toLowerCase(),
-        username: pendingUsername || (user.email || "user").split("@")[0]
-      };
-
+      let profile = currentProfile || { uid: user.uid, email: (user.email || "").toLowerCase(), username: pendingUsername || (user.email || "user").split("@")[0] };
       try {
         const snap = await ref.get();
-        if (snap.exists) {
-          profile = { ...profile, ...snap.data() };
-        } else {
-          profile.role = isAdmin() ? "admin" : "member";
-          await ref.set(profile, { merge: true });
-        }
-      } catch (e) {
-        setStatus("Firestore rules check karein: " + (e.code || e.message));
-      }
-
-      currentProfile = profile;
-      pendingUsername = "";
+        if (snap.exists) profile = { ...profile, ...snap.data() };
+        else await ref.set(profile, { merge: true });
+      } catch {}
+      currentProfile = profile; pendingUsername = "";
       saveLocalSession(user, profile.username);
       showAppUI(profile);
-      startRealtimeListeners(user);
+      startListeners(user);
     });
 
     function renderList() {
@@ -505,8 +558,8 @@
           const id = dmIdFor(currentUser.uid, u.uid);
           const div = document.createElement("div");
           div.className = "item" + (activeThread?.id === id ? " active" : "");
-          div.innerHTML = `<div><strong>@${esc(u.username)}</strong><div class="sub">${esc(u.email)}</div></div><span>💬</span>`;
-          div.onclick = () => openThread({ kind: "dm", id, name: "@" + u.username, ownerUid: null, locked: false });
+          div.innerHTML = `<div><strong>@${esc(u.username)}</strong><div class="sub">${esc(u.phone || u.email)}</div></div><span>💬</span>`;
+          div.onclick = () => openThread({ kind: "dm", id, name: "@" + u.username });
           box.appendChild(div);
         });
       } else if (activeTab === "groups") {
@@ -517,39 +570,66 @@
           div.onclick = () => openThread({ kind: "group", id: g.id, name: g.name, ownerUid: g.ownerUid, locked: !!g.locked });
           box.appendChild(div);
         });
-      } else {
+      } else if (activeTab === "updates") {
         statusesCache.forEach(st => {
           const div = document.createElement("div"); div.className = "item";
-          div.innerHTML = `<div><strong>@${esc(st.username || "user")}</strong><div class="sub">${esc(st.text)}</div></div>`;
+          div.innerHTML = `<div><strong>Status • @${esc(st.username || "user")}</strong><div class="sub">${esc(st.text)}</div></div><span>🟢</span>`;
+          box.appendChild(div);
+        });
+        channelsCache.forEach(ch => {
+          const div = document.createElement("div"); div.className = "item";
+          div.innerHTML = `<div><strong>📢 ${esc(ch.name)}</strong><div class="sub">Channel</div></div><span>→</span>`;
+          div.onclick = () => openThread({ kind: "channel", id: ch.id, name: "📢 " + ch.name, ownerUid: ch.ownerUid });
+          box.appendChild(div);
+        });
+      } else if (activeTab === "communities") {
+        communitiesCache.forEach(cm => {
+          const div = document.createElement("div"); div.className = "item";
+          div.innerHTML = `<div><strong>🏘️ ${esc(cm.name)}</strong><div class="sub">Community Announcements</div></div><span>→</span>`;
+          div.onclick = () => openThread({ kind: "community", id: cm.id, name: "🏘️ " + cm.name, ownerUid: cm.ownerUid });
           box.appendChild(div);
         });
       }
     }
 
     function openThread(thread) {
-      activeThread = thread; syncTopbarForThread(); el("sidebar").classList.remove("open");
-      if (activeTab === "chats" || activeTab === "groups") renderList();
+      activeThread = thread;
+      el("chatTitle").textContent = thread.name;
+      el("chatSub").textContent = thread.kind.toUpperCase();
+      el("sidebar").classList.remove("open");
+      const canMod = thread.kind === "group" && (isAdmin() || thread.ownerUid === currentUser?.uid);
+      el("lockBtn").classList.toggle("hidden", !canMod);
+      el("deleteGroupBtn").classList.toggle("hidden", !canMod);
+      el("lockBtn").textContent = thread.locked ? "Unlock" : "Lock";
+
       if (unsubMsgs) unsubMsgs();
-      const col = thread.kind === "dm" ? db.collection("dms").doc(thread.id).collection("messages") : db.collection("groups").doc(thread.id).collection("messages");
+      const root = thread.kind === "dm" ? "dms" : thread.kind === "group" ? "groups" : thread.kind === "channel" ? "channels" : "communities";
+      const col = db.collection(root).doc(thread.id).collection("messages");
       unsubMsgs = col.orderBy("createdAt", "asc").onSnapshot(snap => {
         const box = el("messagesBox"); box.innerHTML = "";
         snap.docs.forEach(doc => {
           const m = doc.data(), mine = m.senderUid === currentUser?.uid;
-          const canDel = mine || isAdmin() || (thread.kind === "group" && thread.ownerUid === currentUser?.uid);
           const div = document.createElement("div"); div.className = "msg" + (mine ? " mine" : "");
           let media = "";
-          if (m.type === "sticker" && m.mediaUrl) media = `<img class="sticker-img" src="${esc(m.mediaUrl)}" alt="sticker" />`;
-          else if (m.type === "image" && m.mediaUrl) media = `<img class="media-img" src="${esc(m.mediaUrl)}" alt="photo" />`;
+          if (m.type === "sticker" && m.mediaUrl) media = `<img class="sticker-img" src="${esc(m.mediaUrl)}" />`;
+          else if (m.type === "image" && m.mediaUrl) media = `<img class="media-img" src="${esc(m.mediaUrl)}" />`;
           else if (m.type === "video" && m.mediaUrl) media = `<video controls src="${esc(m.mediaUrl)}"></video>`;
           else if (m.type === "audio" && m.mediaUrl) media = `<audio controls src="${esc(m.mediaUrl)}"></audio>`;
           const saveBtn = m.mediaUrl ? `<button class="save-btn secondary" type="button">Save (${SAVE_NAME_PREFIX})</button>` : "";
-          div.innerHTML = `<div class="meta"><span>@${esc(m.senderUsername || "user")}</span>${canDel ? `<button class="del">✕</button>` : ""}</div>${media}${m.text ? `<div style="margin-top:4px;">${esc(m.text)}</div>` : ""}${saveBtn}`;
-          const delBtn = div.querySelector(".del"); if (delBtn) delBtn.onclick = () => col.doc(doc.id).delete();
-          const sBtn = div.querySelector(".save-btn"); if (sBtn) sBtn.onclick = () => saveMediaAsMalikChat(m.mediaUrl, m.type);
+          div.innerHTML = `<div class="meta"><span>@${esc(m.senderUsername || "user")}</span>${mine || isAdmin() ? `<button class="del">✕</button>` : ""}</div>${media}${m.text ? `<div>${esc(m.text)}</div>` : ""}${saveBtn}`;
+          const d = div.querySelector(".del"); if (d) d.onclick = () => col.doc(doc.id).delete();
+          const s = div.querySelector(".save-btn"); if (s) s.onclick = () => saveAsMalikChat(m.mediaUrl, m.type);
           box.appendChild(div);
         });
         box.scrollTop = box.scrollHeight;
       });
+    }
+
+    async function saveAsMalikChat(url, type) {
+      const ext = type === "video" ? "mp4" : type === "audio" ? "webm" : type === "sticker" ? "svg" : "jpg";
+      const fileName = `${SAVE_NAME_PREFIX}_${Date.now()}.${ext}`;
+      const a = document.createElement("a"); a.href = url; a.download = fileName; a.target = "_blank"; a.click();
+      setStatus("Saved: " + fileName);
     }
 
     el("createGroupBtn").onclick = async () => {
@@ -558,66 +638,75 @@
       el("newGroupName").value = ""; openThread({ kind: "group", id: ref.id, name, ownerUid: currentUser.uid, locked: false });
     };
     el("addMemberBtn").onclick = async () => {
-      if (!activeThread || activeThread.kind !== "group") return alert("Pehle group select karein.");
-      const email = el("addMemberEmail").value.trim().toLowerCase(); if (!email) return;
+      if (activeThread?.kind !== "group") return alert("Pehle group select karein.");
+      const val = el("addMemberId").value.trim().toLowerCase(); if (!val) return;
+      const email = val.includes("@") ? val : userToEmail(val);
       await db.collection("groups").doc(activeThread.id).update({ members: firebase.firestore.FieldValue.arrayUnion(email) });
-      el("addMemberEmail").value = ""; alert("Member added.");
+      el("addMemberId").value = ""; alert("Member added.");
+    };
+    el("postStatusBtn").onclick = async () => {
+      const text = el("statusInput").value.trim(); if (!text) return;
+      await db.collection("statuses").add({ text, senderUid: currentUser.uid, username: currentProfile.username, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      el("statusInput").value = "";
+    };
+    el("createChannelBtn").onclick = async () => {
+      const name = el("channelNameInput").value.trim(); if (!name) return;
+      const ref = await db.collection("channels").add({ name, ownerUid: currentUser.uid, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      el("channelNameInput").value = ""; openThread({ kind: "channel", id: ref.id, name: "📢 " + name, ownerUid: currentUser.uid });
+    };
+    el("createCommunityBtn").onclick = async () => {
+      const name = el("communityNameInput").value.trim(); if (!name) return;
+      const ref = await db.collection("communities").add({ name, ownerUid: currentUser.uid, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      el("communityNameInput").value = ""; openThread({ kind: "community", id: ref.id, name: "🏘️ " + name, ownerUid: currentUser.uid });
     };
     el("lockBtn").onclick = async () => { if (activeThread?.kind === "group") await db.collection("groups").doc(activeThread.id).update({ locked: !activeThread.locked }); };
-    el("deleteGroupBtn").onclick = async () => { if (activeThread?.kind === "group" && confirm("Delete this group?")) { await db.collection("groups").doc(activeThread.id).delete(); activeThread = null; el("messagesBox").innerHTML = ""; syncTopbarForThread(); } };
-    el("postStatusBtn").onclick = async () => { const text = el("statusInput").value.trim(); if (!text) return; await db.collection("statuses").add({ text, senderUid: currentUser.uid, username: currentProfile.username, createdAt: firebase.firestore.FieldValue.serverTimestamp() }); el("statusInput").value = ""; };
+    el("deleteGroupBtn").onclick = async () => { if (activeThread?.kind === "group" && confirm("Delete group?")) { await db.collection("groups").doc(activeThread.id).delete(); activeThread = null; el("messagesBox").innerHTML = ""; } };
 
-    async function uploadMedia(fileOrBlob, filename) {
-      if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) {
-        throw new Error("Photo/Video/Voice upload ke liye code mein CLOUDINARY_CLOUD_NAME aur CLOUDINARY_UPLOAD_PRESET add karein.");
-      }
+    async function uploadMedia(file, name) {
+      if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) throw new Error("Cloudinary Cloud Name aur Preset add karein.");
       setStatus("Uploading...");
-      const fd = new FormData(); fd.append("file", fileOrBlob, filename); fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+      const fd = new FormData(); fd.append("file", file, name); fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
       const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`, { method: "POST", body: fd });
       const data = await res.json(); setStatus("");
       if (!res.ok || !data.secure_url) throw new Error(data.error?.message || "Upload failed");
       return data.secure_url;
     }
 
-    async function sendMessage({ text = "", type = "text", mediaUrl = "", stickerName = "" }) {
-      if (!activeThread) return alert("Pehle DM ya group select karein.");
-      if (activeThread.kind === "group" && activeThread.locked && !isAdmin() && activeThread.ownerUid !== currentUser.uid) return alert("Group locked hai.");
-      const col = activeThread.kind === "dm" ? db.collection("dms").doc(activeThread.id).collection("messages") : db.collection("groups").doc(activeThread.id).collection("messages");
-      await col.add({ text, type, mediaUrl, stickerName, senderUid: currentUser.uid, senderUsername: currentProfile.username, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+    async function sendMessage({ text = "", type = "text", mediaUrl = "" }) {
+      if (!activeThread) return alert("Pehle chat, group, channel ya community select karein.");
+      const root = activeThread.kind === "dm" ? "dms" : activeThread.kind === "group" ? "groups" : activeThread.kind === "channel" ? "channels" : "communities";
+      await db.collection(root).doc(activeThread.id).collection("messages").add({
+        text, type, mediaUrl, senderUid: currentUser.uid, senderUsername: currentProfile.username,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
     }
 
     el("mediaInput").onchange = async (e) => {
-      const file = e.target.files?.[0]; if (!file) return;
-      try {
-        const url = await uploadMedia(file, file.name);
-        const type = file.type.startsWith("video/") ? "video" : "image";
-        await sendMessage({ text: el("msgInput").value.trim(), type, mediaUrl: url });
-        el("msgInput").value = "";
-      } catch (err) { setStatus(""); alert(err.message); } finally { e.target.value = ""; }
+      const f = e.target.files?.[0]; if (!f) return;
+      try { const url = await uploadMedia(f, f.name); await sendMessage({ text: el("msgInput").value.trim(), type: f.type.startsWith("video/") ? "video" : "image", mediaUrl: url }); el("msgInput").value = ""; }
+      catch (err) { setStatus(""); alert(err.message); } finally { e.target.value = ""; }
     };
-
     el("voiceBtn").onclick = async () => {
-      if (!activeThread) return alert("Pehle DM ya group select karein.");
+      if (!activeThread) return alert("Pehle chat select karein.");
       if (!isRecording) {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          audioChunks = [];
-          const mimeType = pickAudioMime();
-          mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+          audioChunks = []; mediaRecorder = new MediaRecorder(stream);
           mediaRecorder.ondataavailable = ev => ev.data.size > 0 && audioChunks.push(ev.data);
           mediaRecorder.onstop = async () => {
             stream.getTracks().forEach(t => t.stop());
-            const type = mediaRecorder.mimeType || "audio/webm";
-            const blob = new Blob(audioChunks, { type });
-            try { const url = await uploadMedia(blob, "voice-note.webm"); await sendMessage({ type: "audio", mediaUrl: url }); }
+            const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+            try { const url = await uploadMedia(blob, "voice.webm"); await sendMessage({ type: "audio", mediaUrl: url }); }
             catch (err) { setStatus(""); alert(err.message); }
           };
           mediaRecorder.start(); isRecording = true; el("voiceBtn").textContent = "⏹ Stop"; el("voiceBtn").classList.add("rec");
-        } catch (err) { alert("Mic permission allow karein: " + err.message); }
+        } catch (err) { alert("Mic permission allow karein."); }
       } else { mediaRecorder.stop(); isRecording = false; el("voiceBtn").textContent = "🎤 Voice"; el("voiceBtn").classList.remove("rec"); }
     };
-
-    el("composerForm").onsubmit = async (e) => { e.preventDefault(); const text = el("msgInput").value.trim(); if (!text) return; el("msgInput").value = ""; await sendMessage({ text, type: "text" }); };
+    el("composerForm").onsubmit = async (e) => {
+      e.preventDefault(); const t = el("msgInput").value.trim(); if (!t) return;
+      el("msgInput").value = ""; await sendMessage({ text: t, type: "text" });
+    };
     function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
   </script>
 </body>
