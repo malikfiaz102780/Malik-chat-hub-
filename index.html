@@ -1,526 +1,624 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Malik Whatsapp</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#0b141a;color:#fff;max-width:480px;margin:auto;padding-bottom:70px}
-.top{background:#0b141a;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
-.top b{font-size:24px}
-.search{background:#202c33;border-radius:25px;padding:12px 15px;margin:5px 15px;display:flex;gap:10px;color:#aebac1;cursor:pointer}
-.filterRow{display:flex;gap:8px;padding:8px 15px;overflow:auto}
-.filterRow span{background:#202c33;padding:7px 14px;border-radius:20px;font-size:13px;white-space:nowrap}
-.filterRow .active{background:#25d366;color:#000;font-weight:bold}
-.chatItem{display:flex;gap:12px;padding:11px 15px;align-items:center;cursor:pointer}
-.avatar{width:50px;height:50px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;flex-shrink:0;position:relative}
-.avatarAI{background:linear-gradient(135deg,#a34bff,#00a884)}
-.avatar2{background:#00a884}
-.dot{position:absolute;bottom:2px;right:2px;width:13px;height:13px;border-radius:50%;background:#25d366;border:2px solid #0b141a}
-.dotOff{background:#888}
-.time{margin-left:auto;font-size:11px;color:#25d366;text-align:right}
-.bottomNav{position:fixed;bottom:0;width:100%;max-width:480px;background:#0b141a;display:flex;border-top:1px solid #222;padding:8px 0;z-index:30}
-.bottomNav div{flex:1;text-align:center;font-size:12px;cursor:pointer;color:#aebac1}
-.bottomNav .active{color:#fff;font-weight:bold}
-.fab{position:fixed;bottom:75px;right:15px;background:#25d366;width:55px;height:55px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:24px;z-index:25;cursor:pointer}
-.aiFab{position:fixed;bottom:140px;right:18px;background:#202c33;width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:25;cursor:pointer;border:1px solid #333}
-.page{display:none}.page.active{display:block}
-.card{background:#111b21;padding:14px;border-radius:12px;margin:10px}
-input{width:100%;padding:12px;border-radius:10px;border:none;outline:none;margin-top:10px;color:#000;font-size:15px}
-button{width:100%;padding:12px;background:#25d366;border:none;border-radius:10px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
-.menu{position:fixed;top:50px;right:15px;background:#233138;border-radius:12px;padding:10px;width:220px;z-index:50;display:none}
-.menu div{padding:11px 8px;cursor:pointer;border-bottom:1px solid #333}
-.settingItem{display:flex;gap:14px;padding:14px 15px;align-items:flex-start;cursor:pointer;border-bottom:1px solid #1a262c}
-.settingItem b{font-size:15px}.settingItem small{color:#aebac1;font-size:12px}
-.profileTop{text-align:center;padding:20px}
-.chatHead{background:#202c33;padding:12px;display:flex;gap:10px;align-items:center;position:fixed;top:0;width:100%;max-width:480px;z-index:40}
-.msgs{padding:70px 12px 90px;display:flex;flex-direction:column;gap:8px;min-height:100vh}
-.msg{background:#005c4b;padding:9px 12px;border-radius:10px;max-width:85%;align-self:flex-end}
-.msg2{background:#202c33;align-self:flex-start}
-.msg img{width:100%;border-radius:8px;margin-top:5px}
-.msg video{width:100%;border-radius:8px;margin-top:5px}
-.sendRow{display:flex;gap:6px;padding:8px;background:#0b141a;position:fixed;bottom:0;width:100%;max-width:480px;align-items:center;z-index:40}
-.sendRow input{margin:0}
-.iconBtn{width:45px;height:45px;border-radius:50%;background:#202c33;border:none;color:#fff;font-size:20px;cursor:pointer;flex-shrink:0}
-.loginTabs{display:flex;gap:8px}.loginTabs div{flex:1;text-align:center;padding:10px;background:#202c33;border-radius:10px;cursor:pointer}.loginTabs .active{background:#25d366;color:#000;font-weight:bold}
-.note{font-size:12px;color:#aebac1;margin-top:8px;line-height:18px}
-.enc{text-align:center;font-size:11px;color:#25d366;padding:12px}
-.songCard{background:#111b21;border-radius:12px;padding:10px;margin-top:6px;color:#fff;border:1px solid #333}
-.songCard img{width:100%;border-radius:10px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malik Fiaz Chat Hub</title>
+  <style>
+    :root {
+      --panel: #0d1522;
+      --panel-2: #152236;
+      --mine: #0e4a3a;
+      --text: #eef6ff;
+      --muted: #9bb0c7;
+      --accent: #00e5a8;
+      --danger: #ff4d6d;
+      --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; height: 100dvh; display: flex; flex-direction: column;
+      background: #060912; color: var(--text); overflow: hidden;
+    }
+    .hidden { display: none !important; }
+
+    @property --angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+    @keyframes rainbowSpin {
+      to { --angle: 360deg; }
+    }
+    .rainbow-frame {
+      position: relative;
+      border-radius: 18px;
+      background: var(--panel);
+      isolation: isolate;
+    }
+    .rainbow-frame::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      padding: 2px;
+      background: conic-gradient(
+        from var(--angle, 0deg),
+        #ff0055, #ff7b00, #ffee00, #00f5a0, #00bbf9, #8338ec, #ff0055
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: rainbowSpin 4s linear infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .card-wrap {
+      margin: auto; width: min(430px, 92vw); padding: 24px;
+    }
+    .grad-text {
+      margin: 0 0 8px;
+      background: linear-gradient(90deg, #ff5e7e, #ffbe0b, #00f5a0, #00bbf9, #b5179e);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    input, button {
+      width: 100%; padding: 11px 12px; margin: 6px 0; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-size: 14px;
+    }
+    button { cursor: pointer; font-weight: 600; border: none; background: var(--accent); color: #051612; }
+    button.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    button.danger { background: var(--danger); color: #fff; }
+    button.rec { background: #ff2a55; color: #fff; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .6; } }
+
+    .shell { display: flex; flex: 1; min-height: 0; gap: 8px; padding: 8px; }
+    .sidebar {
+      width: 320px; max-width: 88vw; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .side-top { padding: 12px; border-bottom: 1px solid var(--border); }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--border); }
+    .tab {
+      margin: 0; border-radius: 0; background: transparent; color: var(--muted);
+      padding: 11px 6px; font-size: 13px; border-bottom: 2px solid transparent;
+    }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .item {
+      padding: 10px 12px; border-radius: 12px; background: var(--panel-2); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .item.active { outline: 2px solid #00f5a0; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .side-foot { padding: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+    .row { display: flex; gap: 6px; align-items: center; }
+
+    .chat-pane { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+    .topbar {
+      padding: 10px 14px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .messages {
+      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .msg {
+      max-width: 82%; padding: 9px 12px; border-radius: 14px;
+      background: var(--panel-2); border: 1px solid rgba(0,245,160,0.28);
+      box-shadow: 0 0 0 1px rgba(0,187,249,0.16);
+    }
+    .msg.mine { align-self: flex-end; background: var(--mine); border-color: rgba(255,238,0,0.35); }
+    .meta { font-size: 11px; color: var(--muted); margin-bottom: 4px; display: flex; gap: 8px; align-items: center; }
+    .del { background: none; color: var(--danger); width: auto; padding: 0 4px; margin: 0; font-size: 12px; }
+    .save-btn { width: auto; margin: 6px 0 0; padding: 5px 10px; font-size: 11px; border-radius: 8px; }
+    .msg img.media-img, .msg video { max-width: 100%; max-height: 280px; border-radius: 10px; display: block; margin-top: 4px; }
+    .msg img.sticker-img { width: 128px; height: 128px; display: block; margin-top: 4px; }
+    .msg audio { width: 220px; max-width: 100%; margin-top: 4px; }
+
+    .composer-wrap { border-top: 1px solid var(--border); padding: 8px 10px; }
+    .toolbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+    .toolbar button, .toolbar label { width: auto; margin: 0; padding: 6px 10px; font-size: 12px; border-radius: 8px; cursor: pointer; }
+    .picker { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px; margin-bottom: 8px; }
+    .picker-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+    .picker-tabs button { width: auto; margin: 0; padding: 5px 10px; font-size: 12px; }
+    .emoji-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .emoji-btn { width: auto; margin: 0; padding: 6px 8px; font-size: 18px; background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+    .sticker-grid { display: grid; grid-template-columns: repeat(4, minmax(60px, 1fr)); gap: 8px; }
+    .sticker-btn { margin: 0; padding: 6px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .sticker-btn img { width: 54px; height: 54px; }
+    .composer { display: flex; gap: 8px; }
+    .composer input { margin: 0; flex: 1; }
+    .composer button { width: auto; padding: 0 18px; margin: 0; }
+    .badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(0,229,168,0.16); color: var(--accent); }
+
+    @media (max-width: 760px) {
+      .shell { padding: 4px; gap: 0; }
+      .sidebar { position: fixed; inset: 8px auto 8px 8px; z-index: 20; transform: translateX(-115%); transition: .22s; }
+      .sidebar.open { transform: translateX(0); }
+    }
+  </style>
 </head>
 <body>
 
-<div id="loginPage">
-<div class="top"><b>Malik Whatsapp</b></div>
-<div class="card">
-<h3>Login Karo</h3>
-<div class="loginTabs"><div id="tabGmail" class="active" onclick="switchLogin('gmail')">Gmail Se</div><div id="tabNumber" onclick="switchLogin('number')">Number Se</div></div>
-<div id="gmailLoginBox">
-<input id="gmailInput" placeholder="Apni Gmail Likho">
-<input id="userInput" placeholder="Apna Username - jaise malik_fiaz">
-<input id="passInput" type="password" placeholder="Password - 6 se zyada">
-<button onclick="doGmailLogin()">Gmail Se Login</button>
-</div>
-<div id="numberLoginBox" style="display:none">
-<input id="numberInput" placeholder="Number - jaise 03221027802">
-<input id="userInput2" placeholder="Apna Username - jaise malik_fiaz">
-<button onclick="sendNumberOTP()">OTP Bhejo</button>
-<div id="otpBox" style="display:none"><input id="otpInput" placeholder="OTP - Number ke Aakhri 4 Hindse"><button onclick="verifyNumberOTP()">OTP Verify - Login</button><p class="note" id="otpHint"></p></div>
-<p class="note">OTP = Tumhare Number ke Aakhri 4 Hindse. Misal: 03221027802 ka OTP 7802 hai.</p>
-</div>
-<p class="note">Ek baar Login karoge to dobara Login nahi mangega.</p>
-</div>
-</div>
+  <!-- AUTH -->
+  <div id="authScreen" class="card-wrap rainbow-frame">
+    <h1 class="grad-text">Malik Fiaz Chat Hub</h1>
+    <p class="sub" style="margin:0 0 12px;">ایک بار لاگ ان کریں — ایپ بند کر کے کھولنے پر دوبارہ لاگ ان نہیں ہوگا۔</p>
+    <input id="usernameInput" type="text" placeholder="Username (e.g. malik_fiaz)" />
+    <input id="emailInput" type="email" placeholder="Gmail / Email" />
+    <input id="passwordInput" type="password" placeholder="Password (6+ chars)" />
+    <button id="loginBtn">Login</button>
+    <button id="signupBtn" class="secondary">Create Account</button>
+    <p id="authStatus" style="color:var(--danger);font-size:13px;min-height:18px;"></p>
+  </div>
 
-<div id="mainApp" style="display:none">
-<div class="top"><b id="topTitle">Malik Whatsapp</b><div><span style="font-size:20px">📷</span> <span style="font-size:20px;margin-left:12px" onclick="toggleMenu()">⋮</span></div></div>
+  <!-- APP -->
+  <div id="appScreen" class="shell hidden">
+    <aside id="sidebar" class="sidebar rainbow-frame">
+      <div class="side-top row" style="justify-content:space-between;">
+        <div><strong id="meLabel">@user</strong> <span id="adminBadge" class="badge hidden">ADMIN</span></div>
+        <button id="logoutBtn" class="secondary" style="width:auto;padding:6px 10px;margin:0;">Logout</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="chats">Chats</button>
+        <button class="tab" data-tab="groups">Groups</button>
+        <button class="tab" data-tab="status">Status</button>
+      </div>
+      <div id="listBox" class="list"></div>
+      <div id="groupCreateBox" class="side-foot hidden">
+        <div class="row">
+          <input id="newGroupName" type="text" placeholder="New group name" style="margin:0;" />
+          <button id="createGroupBtn" style="width:auto;margin:0;">+</button>
+        </div>
+        <div class="row">
+          <input id="addMemberEmail" type="email" placeholder="Add member Gmail to active group" style="margin:0;" />
+          <button id="addMemberBtn" class="secondary" style="width:auto;margin:0;">Add</button>
+        </div>
+      </div>
+      <div id="statusCreateBox" class="side-foot hidden">
+        <div class="row">
+          <input id="statusInput" type="text" placeholder="Post a status update..." style="margin:0;" />
+          <button id="postStatusBtn" style="width:auto;margin:0;">Post</button>
+        </div>
+      </div>
+    </aside>
 
-<div id="page-chats" class="page active">
-<div class="search" onclick="focusSearch()">🔍 Ask Meta AI or Search</div>
-<input id="searchBox" placeholder="Username Search Karo..." oninput="searchUser()" style="margin:5px 15px;width:calc(100% - 30px);display:none">
-<div id="searchResult"></div>
-<div class="filterRow"><span class="active">All</span><span>Unread</span><span>Favorites</span><span>Groups</span><span>+</span></div>
-<div class="chatItem" onclick="openAIChat()"><div class="avatar avatarAI">✨<span class="dot"></span></div><div><b>Malik AI ✨</b><br><small style="color:#25d366">Online - Gemini AI</small></div><div class="time">6:42 PM</div></div>
-<div class="chatItem" onclick="openChat('Personal notes')"><div class="avatar avatar2">📝<span class="dot"></span></div><div><b>Personal notes</b><br><small style="color:#aebac1">Apne aap ko message karo</small></div><div class="time">6:33 PM</div></div>
-<div id="chatList"></div>
-<div class="card"><b>🎵 MALIK FIAZ MD - Song Commands</b><br><small style="color:#aebac1">Chat me likho:<br>.play Pasoori<br>.audio Atif Aslam<br>.song Arijit Singh<br>.gana Kala Chashma<br>.mp3 Sidhu Moose Wala<br>.video Kala Chashma</small></div>
-<p class="enc">🔒 Your personal messages are end-to-end encrypted</p>
-</div>
+    <main class="chat-pane rainbow-frame">
+      <div class="topbar">
+        <div class="row">
+          <button id="toggleSideBtn" class="secondary" style="width:auto;padding:6px 10px;margin:0;">☰</button>
+          <div>
+            <strong id="chatTitle">Malik Fiaz Chat Hub</strong>
+            <div id="chatSub" class="sub">Select a DM or Group</div>
+          </div>
+        </div>
+        <div class="row">
+          <button id="lockBtn" class="secondary hidden" style="width:auto;padding:6px 10px;margin:0;">Lock</button>
+          <button id="deleteGroupBtn" class="danger hidden" style="width:auto;padding:6px 10px;margin:0;">Delete</button>
+        </div>
+      </div>
+      <div id="messagesBox" class="messages"></div>
 
-<div id="page-updates" class="page">
-<div class="top"><b>Updates</b><span>🔍 ⋮</span></div>
-<h3 style="padding:10px 15px">Status</h3>
-<div class="chatItem" onclick="addStatus()"><div class="avatar">+</div><div><b>Add status</b><br><small style="color:#aebac1">Your day in one photo</small></div></div>
-<h3 style="padding:10px 15px">Channels</h3>
-<div id="statusList"></div>
-<div class="card"><b>Find channels to follow</b><br><br>
-<div style="display:flex;justify-content:space-between;padding:8px 0"><span>😢 Sad Video - 32K</span><button style="width:auto;padding:6px 14px">Follow</button></div>
-<div style="display:flex;justify-content:space-between;padding:8px 0"><span>WhatsApp ✅ - 225M</span><button style="width:auto;padding:6px 14px">Follow</button></div>
-</div>
-</div>
+      <div class="composer-wrap">
+        <div id="pickerPanel" class="picker hidden">
+          <div class="picker-tabs">
+            <button id="showEmojiTab" type="button" class="secondary">😊 Emoji</button>
+            <button id="showStickerTab" type="button" class="secondary">🧩 Stickers</button>
+          </div>
+          <div id="emojiGrid" class="emoji-grid"></div>
+          <div id="stickerGrid" class="sticker-grid hidden"></div>
+        </div>
 
-<div id="page-communities" class="page">
-<div class="top"><b>Communities</b><span>🔍 ⋮</span></div>
-<div style="text-align:center;padding:20px"><div style="font-size:60px">👥</div><h3>Stay connected with a community</h3><p class="note">Communities bring members together in topic-based groups.</p><button>Start your community</button></div>
-<div id="communityList"></div>
-</div>
+        <div class="toolbar">
+          <button id="pickerBtn" type="button" class="secondary">😊 Stickers</button>
+          <label class="secondary">📷 Pic/Video <input id="mediaInput" type="file" accept="image/*,video/*" hidden /></label>
+          <button id="voiceBtn" type="button" class="secondary">🎤 Voice</button>
+          <span id="uploadStatus" class="sub" style="color:var(--accent);"></span>
+        </div>
 
-<div id="page-calls" class="page">
-<div class="top"><b>Calls</b><span>🔍 ⋮</span></div>
-<div style="text-align:center;padding:30px"><div style="font-size:70px">📞</div><h3>Make private calls</h3><p class="note">Stay connected with secure video and audio calls.</p></div>
-<div id="callList"></div>
-<button onclick="makeCall()">📞 New Call</button>
-<button onclick="makeVideoCall()" style="background:#00a884">🎥 Video Call</button>
-</div>
+        <form id="composerForm" class="composer">
+          <input id="msgInput" type="text" placeholder="Type a message..." autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </main>
+  </div>
 
-<div id="page-settings" class="page">
-<div class="top"><b>malik</b><span>🔍 📷 ✏️</span></div>
-<div class="profileTop"><div style="font-size:80px">😎</div><h2 id="settingName">malik ⌄</h2><p class="note" id="myLastSeen">Online</p></div>
-<div class="settingItem"><span>💎</span><div><b>Subscriptions</b><br><small>Explore premium benefits</small></div></div>
-<div class="settingItem"><span>💻</span><div><b>Linked devices</b><br><small>Use WhatsApp on other devices</small></div></div>
-<div class="settingItem"><span>🔑</span><div><b>Account</b><br><small>Security notifications, change number</small></div></div>
-<div class="settingItem" onclick="showPrivacy()"><span>🔒</span><div><b>Privacy</b><br><small>Blocked accounts, disappearing messages</small></div></div>
-<div class="settingItem" onclick="sendLocation()"><span>📍</span><div><b>Live location</b><br><small>Share or request locations</small></div></div>
-<div class="settingItem"><span>📋</span><div><b>Lists</b><br><small>Manage people and groups</small></div></div>
-<div class="settingItem"><span>💬</span><div><b>Chats</b><br><small>Chat history, backup</small></div></div>
-<div class="settingItem"><span>🎨</span><div><b>Appearance</b><br><small>Chat theme, app icon, app theme</small></div></div>
-<div class="settingItem"><span>📢</span><div><b>Broadcasts</b><br><small>Manage lists and send broadcasts</small></div></div>
-<div class="settingItem"><span>📅</span><div><b>Events</b><br><small>View and manage events</small></div></div>
-<div class="settingItem"><span>🔔</span><div><b>Notifications</b><br><small>Message, group & call tones</small></div></div>
-<div class="settingItem"><span>💾</span><div><b>Storage and data</b><br><small>Network usage, auto-download</small></div></div>
-<div class="settingItem"><span>👨‍👩‍👧</span><div><b>Parental controls</b><br><small>Settings for your family</small></div></div>
-<div class="settingItem"><span>♿</span><div><b>Accessibility</b><br><small>Increase contrast, animation</small></div></div>
-<div class="settingItem"><span>🌐</span><div><b>App language</b><br><small>English (device's language)</small></div></div>
-<div class="settingItem"><span>❓</span><div><b>Help and feedback</b><br><small>Help Center, contact us, privacy policy</small></div></div>
-<div class="settingItem" onclick="inviteFriend()"><span>👥</span><div><b>Invite a friend</b><br><small>Share Malik Whatsapp link</small></div></div>
-<div class="settingItem"><span>🔄</span><div><b>App updates</b><br><small>Malik Whatsapp v1.0</small></div></div>
-<div class="settingItem"><span>Ⓜ️</span><div><b>Meta Account</b><br><small>Manage your experiences</small></div></div>
-<div class="card" id="myProfileDetail"></div>
-<button onclick="logout()" style="background:red">Logout</button>
-</div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDVSNPWSG_dPSCKG-fDNYI-Jfzlsu7bCzw",
+      authDomain: "malik-fiaz1027.firebaseapp.com",
+      projectId: "malik-fiaz1027",
+      storageBucket: "malik-fiaz1027.firebasestorage.app",
+      messagingSenderId: "225050488876",
+      appId: "1:225050488876:web:59cca6d559509b4b986189",
+      measurementId: "G-RWCQLP95Z5"
+    };
 
-<div class="menu" id="topMenu">
-<div onclick="createGroup()">New group</div>
-<div onclick="createCommunity()">New community</div>
-<div onclick="alert('Broadcast lists')">Broadcast lists</div>
-<div onclick="alert('Linked devices')">Linked devices</div>
-<div onclick="alert('Starred')">Starred</div>
-<div onclick="alert('Read all')">Read all</div>
-<div onclick="showPrivacy()">Status privacy</div>
-<div onclick="alert('Events')">Events</div>
-<div onclick="openSettings()">Settings ●</div>
-</div>
+    const ADMIN_EMAIL = "malikfiaz102780@gmail.com";
+    const CLOUDINARY_CLOUD_NAME = "";
+    const CLOUDINARY_UPLOAD_PRESET = "";
+    const SAVE_NAME_PREFIX = "Malik chat";
+    const SESSION_KEY = "malik_chat_session_v1";
 
-<div class="aiFab" onclick="openAIChat()">✨</div>
-<div class="fab" onclick="createGroup()">+</div>
+    const EMOJIS = ["😀","😂","😍","🥰","😎","🔥","💯","👍","🙏","❤️","🎉","😢","😡","🤝","✨","🫡"];
+    const makeStickerSvg = (label, bg, fg) => {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><rect rx="44" width="240" height="240" fill="${bg}"/><circle cx="120" cy="96" r="46" fill="rgba(255,255,255,0.16)"/><text x="120" y="114" font-size="62" text-anchor="middle">${label}</text><text x="120" y="194" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="${fg}" text-anchor="middle">MALIK CHAT</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    };
+    const STICKERS = [
+      { name: "love", src: makeStickerSvg("❤️", "#ff2a55", "#fff") },
+      { name: "lol", src: makeStickerSvg("😂", "#ffb703", "#111") },
+      { name: "fire", src: makeStickerSvg("🔥", "#fb5607", "#fff") },
+      { name: "cool", src: makeStickerSvg("😎", "#00bbf9", "#07141f") },
+      { name: "ok", src: makeStickerSvg("👍", "#00e5a8", "#051612") },
+      { name: "king", src: makeStickerSvg("👑", "#8338ec", "#fff") },
+      { name: "sad", src: makeStickerSvg("🥺", "#3a86ff", "#fff") },
+      { name: "party", src: makeStickerSvg("🎉", "#ff006e", "#fff") }
+    ];
 
-<div class="bottomNav">
-<div class="active" onclick="switchBottom('chats',this)">💬<br>Chats</div>
-<div onclick="switchBottom('updates',this)">🔄<br>Updates</div>
-<div onclick="switchBottom('communities',this)">👥<br>Communities</div>
-<div onclick="switchBottom('calls',this)">📞<br>Calls</div>
-</div>
-</div>
+    if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
 
-<div id="chatPage" style="display:none">
-<div class="chatHead"><span onclick="closeChat()" style="cursor:pointer;font-size:20px">⬅</span><div class="avatar" id="chatAvatar">M</div><div><b id="chatName"></b><br><small style="color:#25d366" id="chatStatus">Online</small></div><div style="margin-left:auto">📞 🎥 ⋮</div></div>
-<div class="msgs" id="msgs"></div>
-<div class="sendRow">
-<label class="iconBtn" style="display:flex;align-items:center;justify-content:center">📎<input type="file" id="fileInput" accept="image/*,video/*" style="display:none" onchange="sendFile()"></label>
-<button class="iconBtn" onclick="toggleVoice()" id="micBtn">🎤</button>
-<button class="iconBtn" onclick="sendLocation()">📍</button>
-<input id="msgInput" placeholder="Message - .play Pasoori">
-<button class="iconBtn" style="background:#25d366" onclick="sendMsg()">➤</button>
-</div>
-<div id="recordingBar" style="display:none;text-align:center;padding:8px;background:red;position:fixed;bottom:65px;width:100%;max-width:480px;z-index:50">🔴 Voice Record ho rahi hai... Dobara Mic dabao to bhej do</div>
-</div>
+    // Force LOCAL persistence so users stay logged in across app restarts
+    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, query, where, getDocs, onSnapshot, orderBy, serverTimestamp, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    let currentUser = null, currentProfile = null, activeTab = "chats", activeThread = null;
+    let usersCache = [], groupsCache = [], statusesCache = [];
+    let unsubUsers = null, unsubGroups = null, unsubStatuses = null, unsubMsgs = null;
+    let mediaRecorder = null, audioChunks = [], isRecording = false, pendingUsername = "";
 
-// ===== 👇 YAHAN APNI AQ WALI GEMINI KEY LAGAO - SIRF IS JAGAH 👇 =====
-const GEMINI_KEY = "AQ.Ab8RN6JxHw9HjRSZ7NoEyg0TlDZ93QqwRBiho6FApadGsgUHzg";
-// ===== 👆 UPAR WALI LINE ME HI KEY LAGANI HAI - AQ wali bhi chalegi 👆 =====
-const BASE = 'https://apis.davidcyriltech.my.id';
+    const el = (id) => document.getElementById(id);
+    const isAdmin = () => currentUser && ADMIN_EMAIL && currentUser.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    const setStatus = (t) => { el("uploadStatus").textContent = t || ""; };
+    const setAuthError = (t) => { el("authStatus").textContent = t || ""; };
+    const dmIdFor = (a, b) => [a, b].sort().join("__");
 
-const firebaseConfig = { apiKey: "AIzaSyDVSNPWSG_dPSCKG-fDNYI-Jfzlsu7bCzw", authDomain: "malik-fiaz1027.firebaseapp.com", projectId: "malik-fiaz1027", storageBucket: "malik-fiaz1027.firebasestorage.app", messagingSenderId: "225050488876", appId: "1:225050488876:web:59cca6d559509b4b986189", measurementId: "G-RWCQLP95Z5" };
-const app = initializeApp(firebaseConfig); const auth = getAuth(app); const db = getFirestore(app);
-let me="", myGmail="", myNumber="", currentChat="", currentChatId="", isAIChat=false, tempNumber="", tempOTP="";
-let allUsers=[]; let mediaRecorder=null, audioChunks=[], isRecording=false;
-let myStatusList=[{name:"ap_ka_diwana07", text:"🔥 Peshawar me hun", views:12}];
-let userPresence = {};
+    function saveLocalSession(user, username) {
+      try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
+          uid: user.uid, email: (user.email || "").toLowerCase(), username
+        }));
+      } catch {}
+    }
+    function loadLocalSession() {
+      try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch { return null; }
+    }
+    function clearLocalSession() {
+      try { localStorage.removeItem(SESSION_KEY); } catch {}
+    }
 
-function updateMyPresence(online){
-  if(!me) return;
-  try{ setDoc(doc(db,"presence",me),{username:me, online:online, lastSeen: Date.now()}, {merge:true}); }catch(e){}
-  localStorage.setItem("malik_lastseen_"+me, Date.now());
-}
-function getPresenceText(username){
-  let p = userPresence[username];
-  if(p && p.online) return "Online";
-  if(p && p.lastSeen){
-    let diff = Math.floor((Date.now() - p.lastSeen)/60000);
-    if(diff < 1) return "Last seen just now";
-    if(diff < 60) return "Last seen " + diff + " min ago";
-    return "Last seen " + Math.floor(diff/60) + " hour ago";
-  }
-  let arr = ["Online","Last seen 2 min ago","Last seen 5 min ago","Offline - Last seen 1 hour ago","Online"];
-  return arr[username.length % arr.length];
-}
-function listenPresence(){
-  try{
-    onSnapshot(collection(db,"presence"), (snap)=>{
-      snap.forEach(d=>{ userPresence[d.data().username] = d.data(); });
-      renderChats();
-      if(currentChat && !isAIChat){ document.getElementById("chatStatus").innerText = getPresenceText(currentChat); }
+    function showAppUI(profile) {
+      el("authScreen").classList.add("hidden");
+      el("appScreen").classList.remove("hidden");
+      el("meLabel").textContent = "@" + (profile?.username || "user");
+      el("adminBadge").classList.toggle("hidden", !isAdmin());
+    }
+
+    // Immediate cached session open while Firebase verifies token
+    const cachedSess = loadLocalSession();
+    if (cachedSess?.uid) {
+      currentUser = { uid: cachedSess.uid, email: cachedSess.email };
+      currentProfile = { uid: cachedSess.uid, email: cachedSess.email, username: cachedSess.username || cachedSess.email.split("@")[0] };
+      showAppUI(currentProfile);
+    }
+
+    EMOJIS.forEach(em => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "emoji-btn"; b.textContent = em;
+      b.onclick = () => { el("msgInput").value += em; el("msgInput").focus(); };
+      el("emojiGrid").appendChild(b);
     });
-  }catch(e){}
-}
-
-// ===== GEMINI AI - FIXED - AQ WALI KEY KE LIYE HEADER WALA TAREEQA =====
-async function getGeminiReply(q){
-  if(!GEMINI_KEY || GEMINI_KEY==="AQ.Ab8RN6IgU2mZ9R6f0mSuenlMEi43klOgDiaBHgTrmRP3ugh6_Q"){
-    return "Bhai pehle Gemini Key lagao ✨";
-  }
-  try{
-    let res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent", {
-      method: "POST",
-      headers: {
-        "Content-Type":"application/json",
-        "x-goog-api-key": GEMINI_KEY
-      },
-      body: JSON.stringify({contents:[{parts:[{text: q}]}]})
+    STICKERS.forEach(st => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "sticker-btn"; b.title = st.name;
+      b.innerHTML = `<img src="${st.src}" alt="${st.name}" />`;
+      b.onclick = async () => { el("pickerPanel").classList.add("hidden"); await sendMessage({ type: "sticker", mediaUrl: st.src, stickerName: st.name }); };
+      el("stickerGrid").appendChild(b);
     });
-    let data = await res.json();
-    if(data.error){
-      return "Key me masla hai: " + data.error.message;
-    }
-    if(data.candidates && data.candidates[0]) return data.candidates[0].content.parts[0].text;
-    return "AI se jawab nahi aaya, dobara pucho.";
-  }catch(e){ return "AI me masla aa gaya: " + e.message; }
-}
+    el("pickerBtn").onclick = () => el("pickerPanel").classList.toggle("hidden");
+    el("showEmojiTab").onclick = () => { el("emojiGrid").classList.remove("hidden"); el("stickerGrid").classList.add("hidden"); };
+    el("showStickerTab").onclick = () => { el("stickerGrid").classList.remove("hidden"); el("emojiGrid").classList.add("hidden"); };
 
-// ===== 🎵 MALIK FIAZ MD - SONG SYSTEM =====
-async function handleSongCommand(fullText){
-  let lower = fullText.toLowerCase().trim();
-  let songName = "";
-  let isVideo = false;
-  let prefixes = [".play ", ".song ", ".audio ", ".mp3 ", ".gana ", ".ytmp3 ", ".ytaudio ", ".playaudio ", ".music ", ".melody "];
-  for(let p of prefixes){ if(lower.startsWith(p)){ songName = fullText.slice(p.length).trim(); break; } }
-  if(lower.startsWith(".video ")){ songName = fullText.slice(7).trim(); isVideo = true; }
-  if(!songName && (prefixes.some(p=>lower.startsWith(p)) || lower.startsWith(".video "))){ alert("Example: .play pasoori"); return true; }
-  if(!songName) return false;
-  document.getElementById("msgInput").value = "";
-  let isUrl = /^https?:\/\/(www\.)?(youtube\.com|youtu\.be)/.test(songName);
-  let videoUrl = isUrl ? songName : "";
-  let showThumbnail = async (title, artist, duration, thumbnail, views)=>{
-    let caption = `╭────────────────────◇\n│ ꧁༒☬ 𝑴𝑨𝑳𝑰𝑲 𝑭𝑰𝑨𝒁 𝑴𝑫 ☬༒꧂\n│  ✿━━━━━━━━━━━━━━━✿\n│ ♡⪼ 🎵 ${title.slice(0,30)}\n│ ♡⪼ 👩‍🎤 ${artist}\n│ ♡⪼ ⏱️ ${duration || 'Unknown'}\n│ ♡⪼ 👁️ ${views || 'N/A'} views\n│ ♡⪼ 📥 Processing...\n╰────────────────────○\n> 🦋⃟ 𝙈𝘼𝙇𝙄𝙆 𝙁𝙄𝘼𝙕 𝙈𝘿 🦋⃟ 💙࿐`;
-    let html = `<div class="songCard"><img src="${thumbnail}"><pre style="white-space:pre-wrap;font-family:Arial;font-size:12px">${caption}</pre></div>`;
-    if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html}</div>`; }
-    else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html,type:"song",createdAt:serverTimestamp()}); }
-  };
-  if(isVideo){
-    let ytLink = "https://www.youtube.com/results?search_query=" + encodeURIComponent(songName);
-    let html = `🎬 <b>Video: ${songName}</b><br><a href="${ytLink}" target="_blank" style="color:#25d366">▶️ YouTube par Video Dekho</a>`;
-    if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html}</div>`; }
-    else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html,type:"song",createdAt:serverTimestamp()}); }
-    return true;
-  }
-  let title = songName, artist = "Unknown Artist", duration = "", thumbnail = "https://i.ytimg.com/vi/default/hqdefault.jpg", views = "";
-  try{
-    let res = await fetch("https://itunes.apple.com/search?term=" + encodeURIComponent(songName) + "&media=music&limit=1");
-    let data = await res.json();
-    if(data.results && data.results.length){
-      let s = data.results[0];
-      title = s.trackName; artist = s.artistName; thumbnail = s.artworkUrl100.replace("100x100","600x600"); duration = s.trackTimeMillis ? Math.floor(s.trackTimeMillis/60000)+":"+String(Math.floor((s.trackTimeMillis%60000)/1000)).padStart(2,"0") : "";
-      videoUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(title + " " + artist);
+    function pickAudioMime() {
+      if (!window.MediaRecorder) return "";
+      for (const m of ["audio/mp4", "audio/aac", "audio/webm;codecs=opus", "audio/webm"]) {
+        if (MediaRecorder.isTypeSupported(m)) return m;
+      }
+      return "";
     }
-  }catch(e){}
-  await showThumbnail(title, artist, duration, thumbnail, views);
-  try{
-    let searchUrl = videoUrl;
-    if(!isUrl){
-      try{
-        let sRes = await fetch("https://inv.nadeko.net/api/v1/search?q=" + encodeURIComponent(songName) + "&type=video");
-        let sData = await sRes.json();
-        if(sData && sData.length) searchUrl = "https://www.youtube.com/watch?v=" + sData[0].videoId;
-      }catch(e){}
-    }
-    if(searchUrl && searchUrl.includes("youtube.com/watch")){
-      let apiUrl = `${BASE}/download/ytmp3?url=${encodeURIComponent(searchUrl)}`;
-      let data = await fetch(apiUrl).then(r=>r.json());
-      let downloadUrl = data?.result?.download_url || data?.result?.downloadUrl || data?.result?.url || data?.url || data?.link || data?.result?.download?.url;
-      if(downloadUrl){
-        let html2 = `<div class="songCard"><b>🎵 ${title}</b><br><small>👩‍🎤 ${artist} | ⏱️ ${duration}</small><br><audio controls style="width:100%;margin-top:8px" src="${downloadUrl}"></audio><br><a href="${downloadUrl}" download style="color:#25d366">⬇️ MP3 Download Karo</a><br><small>🦋 MALIK FIAZ MD</small></div>`;
-        if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html2}</div>`; }
-        else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html2,type:"song",createdAt:serverTimestamp()}); }
-        return true;
+
+    async function saveMediaAsMalikChat(url, type) {
+      const ext = type === "video" ? "mp4" : type === "audio" ? "webm" : type === "sticker" ? "svg" : "jpg";
+      const fileName = `${SAVE_NAME_PREFIX}_${Date.now()}.${ext}`;
+      try {
+        setStatus("Saving...");
+        const res = await fetch(url, { mode: "cors" });
+        if (!res.ok) throw new Error("Fetch failed");
+        const blob = await res.blob();
+        const objUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = objUrl; a.download = fileName; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
+        setStatus(`Saved: ${fileName}`);
+      } catch {
+        const a = document.createElement("a");
+        a.href = url; a.download = fileName; a.target = "_blank"; a.rel = "noopener";
+        document.body.appendChild(a); a.click(); a.remove();
+        setStatus(`Opened/Download: ${fileName}`);
       }
     }
-    let itRes = await fetch("https://itunes.apple.com/search?term=" + encodeURIComponent(songName) + "&media=music&limit=1");
-    let itData = await itRes.json();
-    if(itData.results && itData.results.length){
-      let s = itData.results[0];
-      let html3 = `<div class="songCard"><img src="${s.artworkUrl100.replace("100x100","600x600")}"><b>🎵 ${s.trackName}</b><br><small>${s.artistName}</small><br><audio controls style="width:100%;margin-top:8px" src="${s.previewUrl}"></audio><br><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.trackName+" "+s.artistName)}" target="_blank" style="color:#25d366">▶️ Poora Song YouTube par Suno</a></div>`;
-      if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html3}</div>`; }
-      else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html3,type:"song",createdAt:serverTimestamp()}); }
-    }
-  }catch(e){
-    let ytLink = "https://www.youtube.com/results?search_query=" + encodeURIComponent(songName);
-    let html4 = `🎵 <b>${songName}</b><br><a href="${ytLink}" target="_blank" style="color:#25d366">▶️ YouTube par Suno</a>`;
-    if(isAIChat){ document.getElementById("msgs").innerHTML += `<div class="msg2"><b>✨ Malik AI</b><br>${html4}</div>`; }
-    else { await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:html4,type:"song",createdAt:serverTimestamp()}); }
-  }
-  return true;
-}
 
-window.switchLogin=function(type){
-  document.getElementById("tabGmail").classList.remove("active"); document.getElementById("tabNumber").classList.remove("active");
-  if(type==="gmail"){document.getElementById("tabGmail").classList.add("active");document.getElementById("gmailLoginBox").style.display="block";document.getElementById("numberLoginBox").style.display="none";}
-  else{document.getElementById("tabNumber").classList.add("active");document.getElementById("gmailLoginBox").style.display="none";document.getElementById("numberLoginBox").style.display="block";}
-}
-window.doGmailLogin=async function(){
-  let g=document.getElementById("gmailInput").value.trim(); let u=document.getElementById("userInput").value.trim().replaceAll(" ","_"); let p=document.getElementById("passInput").value;
-  if(!g.includes("@")){alert("Sahi Gmail likho");return;} if(!u){alert("Username likho");return;} if(p.length<6){alert("Password 6 se zyada");return;}
-  try{ try{ await createUserWithEmailAndPassword(auth,g,p);}catch(e){ await signInWithEmailAndPassword(auth,g,p);} await addDoc(collection(db,"users"),{username:u,gmail:g,number:"",createdAt:serverTimestamp()}); afterLogin(u,g,""); }catch(err){alert(err.message);}
-}
-window.sendNumberOTP=function(){
-  let num=document.getElementById("numberInput").value.trim().replaceAll(" ","").replaceAll("-",""); let u=document.getElementById("userInput2").value.trim().replaceAll(" ","_");
-  if(num.length<10){alert("Poora Number likho");return;} if(!u){alert("Username likho");return;}
-  tempNumber=num; tempOTP=num.slice(-4);
-  document.getElementById("otpBox").style.display="block"; document.getElementById("otpHint").innerText="Tumhara OTP tumhare Number ke aakhri 4 hindse hain: "+tempOTP;
-  alert("Tumhara OTP: "+tempOTP);
-}
-window.verifyNumberOTP=async function(){
-  let otp=document.getElementById("otpInput").value.trim(); let u=document.getElementById("userInput2").value.trim().replaceAll(" ","_");
-  if(otp!==tempOTP){alert("Ghalat OTP! OTP hai: "+tempOTP);return;}
-  let fakeGmail=tempNumber+"@malikwhatsapp.com"; let fakePass="Malik"+tempOTP+"123";
-  try{ try{ await createUserWithEmailAndPassword(auth,fakeGmail,fakePass);}catch(e){ await signInWithEmailAndPassword(auth,fakeGmail,fakePass);} await addDoc(collection(db,"users"),{username:u,gmail:"",number:tempNumber,createdAt:serverTimestamp()}); afterLogin(u,fakeGmail,tempNumber); }catch(err){alert(err.message);}
-}
-function afterLogin(u,g,num){
-  me=u; myGmail=g; myNumber=num;
-  localStorage.setItem("malik_user", JSON.stringify({username:u, gmail:g, number:num}));
-  document.getElementById("loginPage").style.display="none"; document.getElementById("mainApp").style.display="block";
-  document.getElementById("topTitle").innerText="Malik Whatsapp";
-  document.getElementById("settingName").innerText=me+" ⌄";
-  document.getElementById("myLastSeen").innerText="Online - Last seen just now";
-  document.getElementById("myProfileDetail").innerHTML="Username: <b>@"+me+"</b><br>Gmail: <b>"+g+"</b><br>Number: <b>"+(num?"**"+num.slice(-2)+" Hidden":"Hidden")+"</b>";
-  updateMyPresence(true); listenPresence();
-  loadAllUsers(); renderStatus(); renderCalls();
-}
-async function loadAllUsers(){ const q=query(collection(db,"users")); const snap=await getDocs(q); let seen=new Set(); allUsers=[]; snap.forEach(d=>{let data=d.data(); if(!seen.has(data.username)){seen.add(data.username); allUsers.push(data);}}); renderChats(); }
-function renderChats(){
-  let h="";
-  allUsers.forEach(u=>{
-    if(u.username===me) return;
-    let pres = getPresenceText(u.username);
-    let isOnline = pres==="Online";
-    h+=`<div class="chatItem" onclick="openChat('${u.username}')"><div class="avatar">${u.username[0].toUpperCase()}<span class="dot ${isOnline?"":"dotOff"}"></span></div><div><b>@${u.username}</b><br><small style="color:${isOnline?"#25d366":"#aebac1"}">${pres}</small></div><div class="time">6:42 PM</div></div>`;
-  });
-  document.getElementById("chatList").innerHTML=h;
-}
-function renderStatus(){ let h=""; myStatusList.forEach((s,i)=>{ h+=`<div class="chatItem" onclick="viewStatus(${i})"><div class="avatar">🟢</div><div><b>@${s.name}</b><br><small style="color:#aebac1">${s.text}</small><br><small style="color:#25d366">👁️ ${s.views} ne dekha</small></div></div>`; }); document.getElementById("statusList").innerHTML=h; }
-function renderCalls(){ document.getElementById("callList").innerHTML=`<div class="chatItem"><div class="avatar">📞</div><div><b>@ap_ka_diwana07</b><br><small style="color:#aebac1">Voice Call - 2 min</small></div></div>`; }
-window.toggleMenu=function(){ let m=document.getElementById("topMenu"); m.style.display=m.style.display==="block"?"none":"block"; }
-window.switchBottom=function(tab,el){
-  document.querySelectorAll(".bottomNav div").forEach(d=>d.classList.remove("active")); el.classList.add("active");
-  document.querySelectorAll("#mainApp .page").forEach(p=>p.classList.remove("active"));
-  document.getElementById("page-"+tab).classList.add("active");
-  document.getElementById("topMenu").style.display="none";
-  let titles={chats:"Malik Whatsapp",updates:"Updates",communities:"Communities",calls:"Calls"};
-  document.getElementById("topTitle").innerText=titles[tab];
-}
-window.openSettings=function(){ document.getElementById("topMenu").style.display="none"; document.querySelectorAll("#mainApp .page").forEach(p=>p.classList.remove("active")); document.getElementById("page-settings").classList.add("active"); document.querySelectorAll(".bottomNav div").forEach(d=>d.classList.remove("active")); }
-window.showPrivacy=function(){ alert("Privacy:\n- Number Hidden\n- Sirf Username nazar aayega"); document.getElementById("topMenu").style.display="none"; }
-window.focusSearch=function(){ document.getElementById("searchBox").style.display="block"; document.getElementById("searchBox").focus(); }
-window.searchUser=function(){
-  let q=document.getElementById("searchBox").value.toLowerCase().trim(); if(!q){document.getElementById("searchResult").innerHTML="";return;}
-  let f=allUsers.filter(u=>u.username.toLowerCase().includes(q) && u.username!==me); let html="";
-  if(f.length==0) html=`<div class="card">Koi user nahi mila</div>`;
-  f.forEach(u=>{ html+=`<div class="chatItem" onclick="openChat('${u.username}')"><div class="avatar">${u.username[0].toUpperCase()}</div><div><b>@${u.username} - MIL GAYA ✅</b><br><small>${getPresenceText(u.username)}</small></div></div>`; });
-  document.getElementById("searchResult").innerHTML=html;
-}
-window.createGroup=function(){ let g=prompt("Group ka naam likho"); if(g){ alert("Group ban gaya: "+g); document.getElementById("topMenu").style.display="none"; } }
-window.createCommunity=function(){ let g=prompt("Community ka naam likho"); if(g){ document.getElementById("communityList").innerHTML+=`<div class="chatItem"><div class="avatar">👥</div><div><b>${g}</b><br><small>Community ban gayi</small></div></div>`; alert("Community ban gayi: "+g); document.getElementById("topMenu").style.display="none"; } }
-window.addStatus=function(){ let s=prompt("Apna Status likho"); if(s){ myStatusList.unshift({name:me,text:s,views:0}); renderStatus(); alert("Status lag gaya!"); } }
-window.viewStatus=function(i){ let s=myStatusList[i]; s.views++; alert(s.name+" ka Status:\n"+s.text+"\n\n👁️ Views: "+s.views); renderStatus(); }
-window.makeCall=function(){ let n=prompt("Kis Username ko Voice Call karni hai?"); if(n) alert("📞 Calling @"+n+"..."); }
-window.makeVideoCall=function(){ let n=prompt("Kis Username ko Video Call karni hai?"); if(n) alert("🎥 Video Calling @"+n+"..."); }
-window.inviteFriend=function(){ alert("Apne dost ko ye link bhejo:\nhttps://malik-whatsapp.vercel.app"); }
-window.openAIChat=function(){
-  isAIChat=true; currentChat="Malik AI";
-  document.getElementById("mainApp").style.display="none"; document.getElementById("chatPage").style.display="block";
-  document.getElementById("chatName").innerText="✨ Malik AI"; document.getElementById("chatAvatar").innerText="✨"; document.getElementById("chatStatus").innerText="Online - Gemini AI";
-  let saved=JSON.parse(localStorage.getItem("malik_ai_chat")||'[]'); let html=`<div class="msg2">Salam! Me Malik AI hun ✨ Song ke liye .play likho.</div>`;
-  saved.forEach(m=>{ if(m.from==="me") html+=`<div class="msg">${m.text}</div>`; else html+=`<div class="msg2"><b>✨ Malik AI</b><br>${m.text}</div>`; });
-  document.getElementById("msgs").innerHTML=html;
-}
-window.openChat=function(name){
-  isAIChat=false; currentChat=name;
-  document.getElementById("mainApp").style.display="none"; document.getElementById("chatPage").style.display="block";
-  document.getElementById("chatName").innerText="@"+name; document.getElementById("chatAvatar").innerText=name[0].toUpperCase(); document.getElementById("chatStatus").innerText=getPresenceText(name);
-  currentChatId=[me,currentChat].sort().join("_");
-  const q=query(collection(db,"messages"), where("chatId","==",currentChatId), orderBy("createdAt"));
-  onSnapshot(q,(snap)=>{ let html=""; snap.forEach(d=>{ let m=d.data(); let content=""; if(m.type==="image") content=`<img src="${m.text}">`; else if(m.type==="video") content=`<video src="${m.text}" controls></video>`; else if(m.type==="voice") content=`<audio src="${m.text}" controls style="width:220px"></audio>`; else content=m.text; if(m.sender===me) html+=`<div class="msg">${content}</div>`; else html+=`<div class="msg2"><b>@${m.sender}</b><br>${content}</div>`; }); if(html=="") html=`<div class="msg2">Salam! Me @${currentChat} hun. Song ke liye .play likho.</div>`; document.getElementById("msgs").innerHTML=html; });
-}
-window.closeChat=function(){ document.getElementById("chatPage").style.display="none"; document.getElementById("mainApp").style.display="block"; loadAllUsers(); }
-window.sendMsg=async function(){
-  let inp=document.getElementById("msgInput"); let txt=inp.value.trim(); if(!txt) return;
-  let low=txt.toLowerCase();
-  if(low.startsWith(".play ")||low.startsWith(".song ")||low.startsWith(".audio ")||low.startsWith(".mp3 ")||low.startsWith(".gana ")||low.startsWith(".ytmp3 ")||low.startsWith(".ytaudio ")||low.startsWith(".playaudio ")||low.startsWith(".music ")||low.startsWith(".melody ")||low.startsWith(".video ")){
-    await handleSongCommand(txt);
-    return;
-  }
-  if(isAIChat){
-    let saved=JSON.parse(localStorage.getItem("malik_ai_chat")||'[]'); saved.push({from:"me",text:txt}); localStorage.setItem("malik_ai_chat",JSON.stringify(saved));
-    document.getElementById("msgs").innerHTML+=`<div class="msg">${txt}</div>`; inp.value="";
-    document.getElementById("msgs").innerHTML+=`<div class="msg2" id="aiTyping">✨ Malik AI likh raha hai...</div>`;
-    let reply = await getGeminiReply(txt);
-    document.getElementById("aiTyping")?.remove();
-    let s2=JSON.parse(localStorage.getItem("malik_ai_chat")||'[]'); s2.push({from:"ai",text:reply}); localStorage.setItem("malik_ai_chat",JSON.stringify(s2));
-    document.getElementById("msgs").innerHTML+=`<div class="msg2"><b>✨ Malik AI</b><br>${reply}</div>`;
-    return;
-  }
-  try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:txt,type:"text",createdAt:serverTimestamp()}); }catch(e){ alert("Message nahi gaya: "+e.message); }
-  inp.value="";
-}
-function compressImage(file, cb){
-  let reader = new FileReader();
-  reader.onload = function(e){
-    let img = new Image();
-    img.onload = function(){
-      let canvas = document.createElement("canvas");
-      let max = 800;
-      let w = img.width, h = img.height;
-      if(w > max){ h = h * max / w; w = max; }
-      if(h > max){ w = w * max / h; h = max; }
-      canvas.width = w; canvas.height = h;
-      canvas.getContext("2d").drawImage(img,0,0,w,h);
-      cb(canvas.toDataURL("image/jpeg", 0.7));
+    el("signupBtn").onclick = async () => {
+      setAuthError("");
+      const username = el("usernameInput").value.trim().replace(/^@+/, "");
+      const email = el("emailInput").value.trim().toLowerCase();
+      const pass = el("passwordInput").value;
+      if (!username || !email || pass.length < 6) return setAuthError("Username, email, aur 6+ char password zaroori hai.");
+      pendingUsername = username;
+      el("signupBtn").disabled = true;
+      try {
+        const cred = await auth.createUserWithEmailAndPassword(email, pass);
+        const profile = { uid: cred.user.uid, email, username, role: email === ADMIN_EMAIL.toLowerCase() ? "admin" : "member" };
+        saveLocalSession(cred.user, username);
+        currentUser = cred.user; currentProfile = profile;
+        showAppUI(profile);
+        db.collection("users").doc(cred.user.uid).set(profile, { merge: true }).catch(() => {});
+      } catch (e) {
+        setAuthError(e.message || "Signup failed");
+      } finally {
+        el("signupBtn").disabled = false;
+      }
     };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-window.sendFile=function(){
-  let file=document.getElementById("fileInput").files[0]; if(!file){return;}
-  document.getElementById("fileInput").value="";
-  if(file.type.startsWith("video")){
-    if(file.size > 900000){ alert("Video boht bari hai, choti Video bhejo - 10 sec tak"); return; }
-    let reader=new FileReader();
-    reader.onload=async function(e){
-      if(isAIChat){ alert("AI ko Video mil gayi!"); return; }
-      document.getElementById("msgs").innerHTML += `<div class="msg"><video src="${e.target.result}" controls></video></div>`;
-      try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:e.target.result,type:"video",createdAt:serverTimestamp()}); }catch(err){ alert("Video nahi gayi: "+err.message); }
+
+    el("loginBtn").onclick = async () => {
+      setAuthError("");
+      const email = el("emailInput").value.trim().toLowerCase();
+      const pass = el("passwordInput").value;
+      const u = el("usernameInput").value.trim().replace(/^@+/, "");
+      if (!email || !pass) return setAuthError("Email aur password likhein.");
+      if (u) pendingUsername = u;
+      el("loginBtn").disabled = true;
+      try {
+        const cred = await auth.signInWithEmailAndPassword(email, pass);
+        const fallbackName = pendingUsername || email.split("@")[0];
+        saveLocalSession(cred.user, fallbackName);
+        currentUser = cred.user;
+        currentProfile = { uid: cred.user.uid, email, username: fallbackName };
+        showAppUI(currentProfile);
+      } catch (e) {
+        setAuthError(e.message || "Login failed");
+      } finally {
+        el("loginBtn").disabled = false;
+      }
     };
-    reader.readAsDataURL(file);
-    return;
-  }
-  compressImage(file, async function(compressed){
-    if(isAIChat){ alert("AI ko Photo mil gayi! Boht achi hai 😍"); return; }
-    document.getElementById("msgs").innerHTML += `<div class="msg"><img src="${compressed}"></div>`;
-    try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:compressed,type:"image",createdAt:serverTimestamp()}); alert("Photo bhej di gayi ✅"); }catch(err){ alert("Photo nahi gayi: "+err.message); }
-  });
-}
-window.sendLocation=function(){
-  if(!navigator.geolocation){alert("Location ON karo");return;}
-  navigator.geolocation.getCurrentPosition(async (pos)=>{
-    let link="https://www.google.com/maps?q="+pos.coords.latitude+","+pos.coords.longitude;
-    let text="📍 Meri Location: "+link;
-    if(isAIChat){alert("AI ko Location mil gayi!");return;}
-    await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:text,type:"text",createdAt:serverTimestamp()});
-    alert("Location bhej di!");
-  },()=>{alert("Location ki permission do");});
-}
-window.toggleVoice=async function(){
-  if(!isRecording){
-    try{
-      let stream=await navigator.mediaDevices.getUserMedia({audio:true});
-      try{ mediaRecorder=new MediaRecorder(stream, {mimeType:"audio/webm;codecs=opus", audioBitsPerSecond: 32000}); }catch(e){ try{ mediaRecorder=new MediaRecorder(stream, {mimeType:"audio/webm"}); }catch(e2){ mediaRecorder=new MediaRecorder(stream); } }
-      audioChunks=[];
-      mediaRecorder.ondataavailable=e=>{ if(e.data.size>0) audioChunks.push(e.data); };
-      mediaRecorder.onstop=async ()=>{
-        try{
-          let blob=new Blob(audioChunks,{type:"audio/webm"});
-          if(blob.size < 500){ alert("Voice boht choti hai, 2 sec tak bolo"); return; }
-          let reader=new FileReader();
-          reader.onload=async function(e){
-            document.getElementById("msgs").innerHTML += `<div class="msg"><audio src="${e.target.result}" controls style="width:220px"></audio><br><small>🎤 Voice - Tumhari</small></div>`;
-            if(isAIChat){ alert("AI ko tumhari Voice mil gayi!"); return; }
-            try{ await addDoc(collection(db,"messages"),{chatId:currentChatId,sender:me,receiver:currentChat,text:e.target.result,type:"voice",createdAt:serverTimestamp()}); alert("Voice bhej di gayi ✅"); }catch(err){ alert("Voice nahi gayi: "+err.message); }
-          };
-          reader.readAsDataURL(blob);
-        }catch(e){ alert("Voice me masla: "+e.message); }
+
+    el("logoutBtn").onclick = async () => {
+      clearLocalSession();
+      try { await auth.signOut(); } catch {}
+      location.reload();
+    };
+    el("toggleSideBtn").onclick = () => el("sidebar").classList.toggle("open");
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.onclick = () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+        el("groupCreateBox").classList.toggle("hidden", activeTab !== "groups");
+        el("statusCreateBox").classList.toggle("hidden", activeTab !== "status");
+        renderList();
       };
-      mediaRecorder.start(); isRecording=true;
-      document.getElementById("recordingBar").style.display="block"; document.getElementById("micBtn").innerText="⏹️";
-      setTimeout(()=>{ if(isRecording){ try{ mediaRecorder.stop(); }catch(e){} mediaRecorder.stream?.getTracks().forEach(t=>t.stop()); isRecording=false; document.getElementById("recordingBar").style.display="none"; document.getElementById("micBtn").innerText="🎤"; } }, 15000);
-    }catch(e){ alert("Mic ki permission do - Browser me Allow dabao"); }
-  } else {
-    try{ mediaRecorder.stop(); }catch(e){}
-    try{ mediaRecorder.stream?.getTracks().forEach(t=>t.stop()); }catch(e){}
-    isRecording=false; document.getElementById("recordingBar").style.display="none"; document.getElementById("micBtn").innerText="🎤";
-  }
-}
-window.logout=function(){ updateMyPresence(false); localStorage.removeItem("malik_user"); location.reload(); }
-window.addEventListener("beforeunload", ()=>{ updateMyPresence(false); });
+    });
 
-let savedUser = JSON.parse(localStorage.getItem("malik_user") || "null");
-if(savedUser){
-  me = savedUser.username; myGmail = savedUser.gmail; myNumber = savedUser.number;
-  document.getElementById("loginPage").style.display="none";
-  document.getElementById("mainApp").style.display="block";
-  document.getElementById("topTitle").innerText="Malik Whatsapp";
-  document.getElementById("settingName").innerText=me+" ⌄";
-  document.getElementById("myLastSeen").innerText="Online";
-  document.getElementById("myProfileDetail").innerHTML="Username: <b>@"+me+"</b><br>Gmail: <b>"+myGmail+"</b><br>Number: <b>"+(myNumber?"**"+myNumber.slice(-2)+" Hidden":"Hidden")+"</b>";
-  updateMyPresence(true); listenPresence();
-  loadAllUsers(); renderStatus(); renderCalls();
-}
-</script>
+    function syncTopbarForThread() {
+      if (!activeThread) {
+        el("chatTitle").textContent = "Malik Fiaz Chat Hub";
+        el("chatSub").textContent = "Select a DM or Group";
+        el("lockBtn").classList.add("hidden"); el("deleteGroupBtn").classList.add("hidden");
+        return;
+      }
+      el("chatTitle").textContent = activeThread.name;
+      el("chatSub").textContent = activeThread.kind === "dm" ? "Direct Message" : (activeThread.locked ? "Group (Locked)" : "Group Chat");
+      const canMod = activeThread.kind === "group" && (isAdmin() || activeThread.ownerUid === currentUser?.uid);
+      el("lockBtn").classList.toggle("hidden", !canMod); el("deleteGroupBtn").classList.toggle("hidden", !canMod);
+      el("lockBtn").textContent = activeThread.locked ? "Unlock" : "Lock";
+    }
+
+    function startRealtimeListeners(user) {
+      [unsubUsers, unsubGroups, unsubStatuses, unsubMsgs].forEach(u => u && u());
+
+      unsubUsers = db.collection("users").onSnapshot(
+        s => { usersCache = s.docs.map(d => d.data()); if (activeTab === "chats") renderList(); },
+        err => setStatus("Users sync: " + err.code)
+      );
+
+      const gQ = isAdmin()
+        ? db.collection("groups")
+        : db.collection("groups").where("members", "array-contains", (user.email || "").toLowerCase());
+
+      unsubGroups = gQ.onSnapshot(
+        s => {
+          groupsCache = s.docs.map(d => ({ id: d.id, ...d.data() }));
+          if (activeThread?.kind === "group") {
+            const found = groupsCache.find(g => g.id === activeThread.id);
+            if (!found) { activeThread = null; el("messagesBox").innerHTML = ""; }
+            else activeThread = { kind: "group", id: found.id, name: found.name, ownerUid: found.ownerUid, locked: !!found.locked };
+            syncTopbarForThread();
+          }
+          if (activeTab === "groups") renderList();
+        },
+        err => setStatus("Groups sync: " + err.code)
+      );
+
+      unsubStatuses = db.collection("statuses").orderBy("createdAt", "desc").limit(30).onSnapshot(
+        s => { statusesCache = s.docs.map(d => ({ id: d.id, ...d.data() })); if (activeTab === "status") renderList(); },
+        () => {}
+      );
+    }
+
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) {
+        if (!loadLocalSession()) {
+          [unsubUsers, unsubGroups, unsubStatuses, unsubMsgs].forEach(u => u && u());
+          currentUser = null;
+          el("appScreen").classList.add("hidden");
+          el("authScreen").classList.remove("hidden");
+        }
+        return;
+      }
+
+      currentUser = user;
+      const ref = db.collection("users").doc(user.uid);
+      let profile = currentProfile || {
+        uid: user.uid,
+        email: (user.email || "").toLowerCase(),
+        username: pendingUsername || (user.email || "user").split("@")[0]
+      };
+
+      try {
+        const snap = await ref.get();
+        if (snap.exists) {
+          profile = { ...profile, ...snap.data() };
+        } else {
+          profile.role = isAdmin() ? "admin" : "member";
+          await ref.set(profile, { merge: true });
+        }
+      } catch (e) {
+        setStatus("Firestore rules check karein: " + (e.code || e.message));
+      }
+
+      currentProfile = profile;
+      pendingUsername = "";
+      saveLocalSession(user, profile.username);
+      showAppUI(profile);
+      startRealtimeListeners(user);
+    });
+
+    function renderList() {
+      const box = el("listBox"); box.innerHTML = "";
+      if (!currentUser) return;
+      if (activeTab === "chats") {
+        usersCache.filter(u => u.uid !== currentUser.uid).forEach(u => {
+          const id = dmIdFor(currentUser.uid, u.uid);
+          const div = document.createElement("div");
+          div.className = "item" + (activeThread?.id === id ? " active" : "");
+          div.innerHTML = `<div><strong>@${esc(u.username)}</strong><div class="sub">${esc(u.email)}</div></div><span>💬</span>`;
+          div.onclick = () => openThread({ kind: "dm", id, name: "@" + u.username, ownerUid: null, locked: false });
+          box.appendChild(div);
+        });
+      } else if (activeTab === "groups") {
+        groupsCache.forEach(g => {
+          const div = document.createElement("div");
+          div.className = "item" + (activeThread?.id === g.id ? " active" : "");
+          div.innerHTML = `<div><strong>${esc(g.name)}</strong><div class="sub">${(g.members || []).length} members</div></div><span>${g.locked ? "🔒" : "👥"}</span>`;
+          div.onclick = () => openThread({ kind: "group", id: g.id, name: g.name, ownerUid: g.ownerUid, locked: !!g.locked });
+          box.appendChild(div);
+        });
+      } else {
+        statusesCache.forEach(st => {
+          const div = document.createElement("div"); div.className = "item";
+          div.innerHTML = `<div><strong>@${esc(st.username || "user")}</strong><div class="sub">${esc(st.text)}</div></div>`;
+          box.appendChild(div);
+        });
+      }
+    }
+
+    function openThread(thread) {
+      activeThread = thread; syncTopbarForThread(); el("sidebar").classList.remove("open");
+      if (activeTab === "chats" || activeTab === "groups") renderList();
+      if (unsubMsgs) unsubMsgs();
+      const col = thread.kind === "dm" ? db.collection("dms").doc(thread.id).collection("messages") : db.collection("groups").doc(thread.id).collection("messages");
+      unsubMsgs = col.orderBy("createdAt", "asc").onSnapshot(snap => {
+        const box = el("messagesBox"); box.innerHTML = "";
+        snap.docs.forEach(doc => {
+          const m = doc.data(), mine = m.senderUid === currentUser?.uid;
+          const canDel = mine || isAdmin() || (thread.kind === "group" && thread.ownerUid === currentUser?.uid);
+          const div = document.createElement("div"); div.className = "msg" + (mine ? " mine" : "");
+          let media = "";
+          if (m.type === "sticker" && m.mediaUrl) media = `<img class="sticker-img" src="${esc(m.mediaUrl)}" alt="sticker" />`;
+          else if (m.type === "image" && m.mediaUrl) media = `<img class="media-img" src="${esc(m.mediaUrl)}" alt="photo" />`;
+          else if (m.type === "video" && m.mediaUrl) media = `<video controls src="${esc(m.mediaUrl)}"></video>`;
+          else if (m.type === "audio" && m.mediaUrl) media = `<audio controls src="${esc(m.mediaUrl)}"></audio>`;
+          const saveBtn = m.mediaUrl ? `<button class="save-btn secondary" type="button">Save (${SAVE_NAME_PREFIX})</button>` : "";
+          div.innerHTML = `<div class="meta"><span>@${esc(m.senderUsername || "user")}</span>${canDel ? `<button class="del">✕</button>` : ""}</div>${media}${m.text ? `<div style="margin-top:4px;">${esc(m.text)}</div>` : ""}${saveBtn}`;
+          const delBtn = div.querySelector(".del"); if (delBtn) delBtn.onclick = () => col.doc(doc.id).delete();
+          const sBtn = div.querySelector(".save-btn"); if (sBtn) sBtn.onclick = () => saveMediaAsMalikChat(m.mediaUrl, m.type);
+          box.appendChild(div);
+        });
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    el("createGroupBtn").onclick = async () => {
+      const name = el("newGroupName").value.trim(); if (!name) return;
+      const ref = await db.collection("groups").add({ name, ownerUid: currentUser.uid, members: [(currentUser.email || "").toLowerCase()], locked: false, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      el("newGroupName").value = ""; openThread({ kind: "group", id: ref.id, name, ownerUid: currentUser.uid, locked: false });
+    };
+    el("addMemberBtn").onclick = async () => {
+      if (!activeThread || activeThread.kind !== "group") return alert("Pehle group select karein.");
+      const email = el("addMemberEmail").value.trim().toLowerCase(); if (!email) return;
+      await db.collection("groups").doc(activeThread.id).update({ members: firebase.firestore.FieldValue.arrayUnion(email) });
+      el("addMemberEmail").value = ""; alert("Member added.");
+    };
+    el("lockBtn").onclick = async () => { if (activeThread?.kind === "group") await db.collection("groups").doc(activeThread.id).update({ locked: !activeThread.locked }); };
+    el("deleteGroupBtn").onclick = async () => { if (activeThread?.kind === "group" && confirm("Delete this group?")) { await db.collection("groups").doc(activeThread.id).delete(); activeThread = null; el("messagesBox").innerHTML = ""; syncTopbarForThread(); } };
+    el("postStatusBtn").onclick = async () => { const text = el("statusInput").value.trim(); if (!text) return; await db.collection("statuses").add({ text, senderUid: currentUser.uid, username: currentProfile.username, createdAt: firebase.firestore.FieldValue.serverTimestamp() }); el("statusInput").value = ""; };
+
+    async function uploadMedia(fileOrBlob, filename) {
+      if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) {
+        throw new Error("Photo/Video/Voice upload ke liye code mein CLOUDINARY_CLOUD_NAME aur CLOUDINARY_UPLOAD_PRESET add karein.");
+      }
+      setStatus("Uploading...");
+      const fd = new FormData(); fd.append("file", fileOrBlob, filename); fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`, { method: "POST", body: fd });
+      const data = await res.json(); setStatus("");
+      if (!res.ok || !data.secure_url) throw new Error(data.error?.message || "Upload failed");
+      return data.secure_url;
+    }
+
+    async function sendMessage({ text = "", type = "text", mediaUrl = "", stickerName = "" }) {
+      if (!activeThread) return alert("Pehle DM ya group select karein.");
+      if (activeThread.kind === "group" && activeThread.locked && !isAdmin() && activeThread.ownerUid !== currentUser.uid) return alert("Group locked hai.");
+      const col = activeThread.kind === "dm" ? db.collection("dms").doc(activeThread.id).collection("messages") : db.collection("groups").doc(activeThread.id).collection("messages");
+      await col.add({ text, type, mediaUrl, stickerName, senderUid: currentUser.uid, senderUsername: currentProfile.username, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+    }
+
+    el("mediaInput").onchange = async (e) => {
+      const file = e.target.files?.[0]; if (!file) return;
+      try {
+        const url = await uploadMedia(file, file.name);
+        const type = file.type.startsWith("video/") ? "video" : "image";
+        await sendMessage({ text: el("msgInput").value.trim(), type, mediaUrl: url });
+        el("msgInput").value = "";
+      } catch (err) { setStatus(""); alert(err.message); } finally { e.target.value = ""; }
+    };
+
+    el("voiceBtn").onclick = async () => {
+      if (!activeThread) return alert("Pehle DM ya group select karein.");
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          const mimeType = pickAudioMime();
+          mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = ev => ev.data.size > 0 && audioChunks.push(ev.data);
+          mediaRecorder.onstop = async () => {
+            stream.getTracks().forEach(t => t.stop());
+            const type = mediaRecorder.mimeType || "audio/webm";
+            const blob = new Blob(audioChunks, { type });
+            try { const url = await uploadMedia(blob, "voice-note.webm"); await sendMessage({ type: "audio", mediaUrl: url }); }
+            catch (err) { setStatus(""); alert(err.message); }
+          };
+          mediaRecorder.start(); isRecording = true; el("voiceBtn").textContent = "⏹ Stop"; el("voiceBtn").classList.add("rec");
+        } catch (err) { alert("Mic permission allow karein: " + err.message); }
+      } else { mediaRecorder.stop(); isRecording = false; el("voiceBtn").textContent = "🎤 Voice"; el("voiceBtn").classList.remove("rec"); }
+    };
+
+    el("composerForm").onsubmit = async (e) => { e.preventDefault(); const text = el("msgInput").value.trim(); if (!text) return; el("msgInput").value = ""; await sendMessage({ text, type: "text" }); };
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+  </script>
 </body>
 </html>
